@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"status-danger-bg":"#FEE2E2","secondary-fixed":"#ffddb8","tertiary":"#463ccd","primary-container":"#c2410c","surface":"#fff8f5","status-success-border":"#15803D","surface-container-high":"#eee7e3","surface-container":"#f4ece8","surface-container-lowest":"#ffffff","secondary-container":"#fea619","secondary-fixed-dim":"#ffb95f","surface-canvas":"#FAF9F6","on-primary-fixed-variant":"#832600","surface-container-low":"#faf2ee","status-danger-border":"#DC2626","outline-variant":"#e1bfb5","on-tertiary-container":"#f2eeff","status-warning-bg":"#FEF3C7","on-secondary":"#ffffff","status-danger-text":"#DC2626","on-tertiary-fixed-variant":"#372abf","inverse-on-surface":"#f7efeb","error":"#ba1a1a","surface-tint":"#ac3400","on-secondary-container":"#684000","on-error":"#ffffff","surface-variant":"#e9e1dd","on-background":"#1e1b19","tag-dinein-bg":"#DBEAFE","on-secondary-fixed-variant":"#653e00","text-primary":"#1C1917","tertiary-fixed":"#e3dfff","tertiary-container":"#6058e7","secondary":"#855300","surface-bright":"#fff8f5","tag-takeaway-bg":"#FFEDD5","surface-dim":"#e0d8d5","status-warning-border":"#B45309","surface-card":"#FFFFFF","on-error-container":"#93000a","status-success-text":"#15803D","on-primary-container":"#ffece7","outline":"#8d7168","tertiary-fixed-dim":"#c3c0ff","on-tertiary":"#ffffff","on-primary-fixed":"#390c00","ai-surface":"#EEF2FF","text-secondary":"#57534E","inverse-surface":"#33302d","background":"#fff8f5","inverse-primary":"#ffb59d","border-dark":"#1C1917","tag-dinein-text":"#1E3A8A","status-warning-text":"#B45309","primary-fixed-dim":"#ffb59d","on-tertiary-fixed":"#100069","tag-takeaway-text":"#7C2D12","primary":"#9b2f00","on-surface":"#1e1b19","on-surface-variant":"#59413a","primary-fixed":"#ffdbd0","error-container":"#ffdad6","on-secondary-fixed":"#2a1700","on-primary":"#ffffff","status-success-bg":"#DCFCE7","surface-container-highest":"#e9e1dd"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-sm":"0.5rem","space-xs":"0.25rem","gutter":"1rem","margin-lg":"2rem","margin-md":"1.5rem","space-lg":"1.5rem","margin":"1rem","space-md":"1rem","space-xl":"2rem","gutter-lg":"1.5rem"},"fontFamily":{"headline-xl":["Plus Jakarta Sans"],"body-sm":["Inter"],"body-lg":["Inter"],"metric-num":["Inter"],"headline-md":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"body-md":["Inter"],"label-md":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"]},"fontSize":{"headline-xl":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"800"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"metric-num":["20px",{"lineHeight":"24px","fontWeight":"700"}],"headline-md":["22px",{"lineHeight":"28px","fontWeight":"700"}],"headline-lg":["28px",{"lineHeight":"36px","letterSpacing":"-0.015em","fontWeight":"800"}],"headline-sm":["18px",{"lineHeight":"24px","fontWeight":"700"}],"label-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"label-md":["14px",{"lineHeight":"18px","fontWeight":"700"}],"label-lg":["16px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"700"}]}}}};</script></head><body class="bg-surface-canvas font-body-md text-text-primary min-h-screen"><header class="fixed top-0 left-0 right-0 h-16 z-50 bg-surface-card border-b-2 border-border-dark flex items-center justify-between px-4 select-none"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 bg-primary border-2 border-border-dark rounded-xl flex items-center justify-center shadow-[2px_2px_0px_#1C1917]"><span class="material-symbols-outlined text-on-primary text-[22px]">skillet</span></div><div class="flex flex-col"><div class="flex items-center gap-space-xs"><span class="font-headline-sm text-headline-sm uppercase text-text-primary tracking-tight">El Valle</span><span class="bg-secondary-fixed border border-border-dark text-on-secondary-fixed font-label-sm text-[10px] px-1.5 py-0.5 rounded-lg uppercase tracking-wide">CBBA 2026</span></div><span class="font-label-sm text-[10px] text-text-secondary leading-none uppercase">Hackathon Edition • Silpanchería</span></div></div><nav class="flex items-center gap-space-xs bg-surface-container-high p-1 rounded-xl border-2 border-border-dark" data-active-classes="bg-primary-container text-on-primary font-headline-sm border-2 border-border-dark shadow-[2px_2px_0px_#1C1917]"><a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-text-secondary hover:text-text-primary transition-all" data-path="mesero-caja" href="#">Mesero / Caja</a><a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-text-secondary hover:text-text-primary transition-all" data-path="cocina-barra" href="#">Cocina / Barra</a><a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-text-secondary hover:text-text-primary transition-all" data-path="administrador" href="#">Administrador</a></nav></div><div class="flex items-center gap-space-md"><div class="hidden md:flex items-center gap-space-xs px-space-sm py-1 bg-surface-container-lowest border-2 border-border-dark rounded-xl shadow-[2px_2px_0px_#1C1917]"><span class="material-symbols-outlined text-primary text-[18px]">local_fire_department</span><span class="font-label-sm text-label-sm uppercase text-text-secondary">Hora Pico:</span><span class="font-metric-num text-metric-num text-primary">13:42</span></div><div class="flex items-center gap-space-xs bg-surface-container-lowest border-2 border-border-dark rounded-xl px-2.5 py-1 shadow-[2px_2px_0px_#1C1917]"><div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-status-success-border animate-pulse"></span><span class="font-label-sm text-label-sm text-status-success-text">En línea</span></div><span class="text-border-dark font-bold text-xs">|</span><div class="flex items-center gap-1 text-tertiary font-label-sm text-label-sm"><span class="material-symbols-outlined text-[16px]">sync</span><span class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-1 rounded-DEFAULT font-bold text-[11px]">3 pend.</span></div></div><div class="flex items-center pl-space-xs border-l-2 border-border-dark"><div class="w-9 h-9 rounded-full bg-primary border-2 border-border-dark flex items-center justify-center shadow-[2px_2px_0px_#1C1917] cursor-pointer active:translate-x-0.5 active:translate-y-0.5"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><aside class="fixed left-0 top-16 bottom-0 w-64 bg-surface-card border-r-2 border-border-dark z-40 flex flex-col justify-between p-space-md"><div class="flex flex-col gap-space-md"><div class="px-2 py-1 bg-surface-container-low border border-border-dark rounded-lg flex items-center justify-between"><span class="font-label-sm text-label-sm uppercase text-text-secondary">Estación Actual</span><span class="font-label-sm text-label-sm font-bold text-primary">KDS Principal</span></div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary shadow-[3px_3px_0px_#1C1917]"><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl border-2 border-border-dark font-label-md text-label-md text-text-secondary hover:bg-surface-container-high hover:text-text-primary transition-all" data-path="cocina-barra" href="#"><span class="material-symbols-outlined text-[20px]">skillet</span>Cocina / KDS</a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl border-2 border-border-dark font-label-md text-label-md text-text-secondary hover:bg-surface-container-high hover:text-text-primary transition-all" data-path="barra-bebidas" href="#"><span class="material-symbols-outlined text-[20px]">local_bar</span>Barra &amp; Bebidas</a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl border-2 border-border-dark font-label-md text-label-md text-text-secondary hover:bg-surface-container-high hover:text-text-primary transition-all" data-path="cola-pedidos" href="#"><span class="material-symbols-outlined text-[20px]">format_list_numbered</span>Cola de Pedidos</a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl border-2 border-border-dark font-label-md text-label-md text-text-secondary hover:bg-surface-container-high hover:text-text-primary transition-all" data-path="historial-despachos" href="#"><span class="material-symbols-outlined text-[20px]">fact_check</span>Despachados</a></nav></div><div class="flex flex-col gap-space-sm"><div class="p-space-sm bg-surface-container-low border-2 border-border-dark rounded-xl flex items-center gap-space-sm shadow-[2px_2px_0px_#1C1917]"><span class="material-symbols-outlined text-secondary text-[22px]">timer</span><div class="flex flex-col"><span class="font-label-sm text-[10px] text-text-secondary uppercase">T. Promedio Hoy</span><span class="font-metric-num text-label-lg text-text-primary">11m 40s</span></div></div><div class="p-space-sm bg-ai-surface border-2 border-border-dark rounded-xl shadow-[2px_2px_0px_#1C1917] flex items-center justify-between"><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-tertiary text-[18px]">auto_awesome</span><span class="font-label-sm text-label-sm text-tertiary">IA El Valle</span></div><span class="font-label-sm text-[10px] bg-tertiary-fixed text-on-tertiary-fixed-variant px-1 rounded-DEFAULT font-bold">Óptimo</span></div></div></aside><div class="pl-64"><main class="relative pt-16 bg-surface-canvas min-h-screen"><div class="flex flex-col w-full">
+<!-- Interactive script for state sync -->
+<script>
+    function switchRecipeView(dishId) {
+      document.querySelectorAll('.dish-row').forEach(row => {
+        row.classList.remove('bg-surface-container-high', 'border-l-4', 'border-l-primary');
+      });
+      const selected = document.getElementById('row-' + dishId);
+      if (selected) {
+        selected.classList.add('bg-surface-container-high', 'border-l-4', 'border-l-primary');
+      }
+    }
+  </script>
+<!-- Sub-header Admin Bar -->
+<div class="bg-surface-card border-b-2 border-border-dark px-space-lg py-space-md flex flex-wrap items-center justify-between gap-space-md shadow-[0_2px_0px_#1C1917]">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="bg-primary text-on-primary font-label-sm text-[11px] px-2 py-0.5 rounded-lg border-2 border-border-dark uppercase tracking-wider font-bold">Admin Level 1</span>
+<span class="font-headline-md text-headline-md uppercase text-text-primary tracking-tight">Costos, Márgenes y Escandallos</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary mt-0.5">Control de costos unitarios por plato, impacto inflacionario en insumos e inteligencia de fijación de precios.</p>
+</div>
+<div class="flex items-center gap-space-sm flex-wrap">
+<button class="flex items-center gap-space-xs bg-surface-container-lowest text-text-primary px-space-md py-2.5 rounded-xl border-2 border-border-dark font-label-md text-label-md shadow-[3px_3px_0px_#1C1917] hover:bg-surface-container-high active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#1C1917] transition-all cursor-pointer">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Exportar Análisis</span>
+</button>
+<button class="flex items-center gap-space-xs bg-primary-container text-on-primary px-space-md py-2.5 rounded-xl border-2 border-border-dark font-label-md text-label-md shadow-[4px_4px_0px_#1C1917] hover:opacity-95 active:translate-x-0.5 active:translate-y-0.5 active:shadow-[2px_2px_0px_#1C1917] transition-all cursor-pointer">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>+ Simular Nuevo Precio de Insumo</span>
+</button>
+</div>
+</div>
+<div class="p-space-lg flex flex-col gap-space-lg">
+<!-- Top Critical Alert Banner -->
+<div class="bg-status-danger-bg border-2 border-border-dark rounded-xl p-space-md shadow-[4px_4px_0px_#1C1917] flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md">
+<div class="flex items-start gap-space-md">
+<div class="w-11 h-11 bg-error border-2 border-border-dark rounded-xl flex items-center justify-center shrink-0 shadow-[2px_2px_0px_#1C1917] mt-0.5">
+<span class="material-symbols-outlined text-on-error text-[24px]">warning</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-headline-sm text-headline-sm text-status-danger-text uppercase">Alerta Crítica de Costos: Alza en Insumo Clave</span>
+<span class="bg-status-danger-border text-on-primary font-label-sm text-[11px] px-2 py-0.5 rounded-DEFAULT uppercase font-bold">Res +16.7%</span>
+</div>
+<p class="font-body-md text-body-md text-text-primary mt-1">
+            La <strong>Carne de res (Pulpa para Silpancho)</strong> subió de <strong>48,00 a 56,00 Bs/kg</strong>. Impacta directamente a 2 platos de alto volumen (Silpancho Clásico y Pique Macho). Margen global de cocina reducido en <strong class="text-status-danger-text">-5.2%</strong>.
+          </p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm shrink-0 self-end md:self-center">
+<button class="flex items-center gap-space-xs bg-tertiary text-on-tertiary px-space-md py-2.5 rounded-xl border-2 border-border-dark font-label-md text-label-md shadow-[3px_3px_0px_#1C1917] hover:bg-tertiary-container active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#1C1917] transition-all cursor-pointer whitespace-nowrap">
+<span class="material-symbols-outlined text-[18px]">psychology</span>
+<span>Ver Compras Inteligentes IA →</span>
+</button>
+</div>
+</div>
+<!-- Summary KPI Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- KPI 1 -->
+<div class="bg-surface-card border-2 border-border-dark rounded-xl p-space-md shadow-[4px_4px_0px_#1C1917] flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase text-text-secondary">Margen Bruto Promedio</span>
+<span class="bg-status-warning-bg text-status-warning-text border-2 border-border-dark px-1.5 py-0.5 rounded-lg font-label-sm text-[11px] font-bold">Meta 60.0%</span>
+</div>
+<div class="my-space-sm">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-xl text-headline-xl text-text-primary">52.0%</span>
+<span class="font-metric-num text-body-sm text-status-danger-text font-bold">↓ -5.2%</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-secondary">En zona de advertencia operativa</span>
+</div>
+<div class="w-full bg-surface-container-high h-2.5 border border-border-dark rounded-full overflow-hidden">
+<div class="bg-secondary-container h-full rounded-full" style="width: 52%;"></div>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-card border-2 border-border-dark rounded-xl p-space-md shadow-[4px_4px_0px_#1C1917] flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase text-text-secondary">Plato Más Afectado</span>
+<span class="bg-status-danger-bg text-status-danger-text border-2 border-border-dark px-1.5 py-0.5 rounded-lg font-label-sm text-[11px] font-bold">¡Crítico!</span>
+</div>
+<div class="my-space-sm">
+<span class="font-headline-md text-headline-md text-text-primary block truncate">Silpancho Clásico</span>
+<div class="flex items-center gap-space-xs mt-0.5">
+<span class="font-body-sm text-body-sm text-text-secondary line-through">61.6%</span>
+<span class="font-metric-num text-label-md text-status-danger-text font-bold">→ 56.8% Bruto</span>
+</div>
+</div>
+<span class="font-label-sm text-[11px] text-text-secondary bg-surface-container-low px-2 py-1 rounded-DEFAULT border border-border-dark">32.2% neto considerando gas/personal</span>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-card border-2 border-border-dark rounded-xl p-space-md shadow-[4px_4px_0px_#1C1917] flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase text-text-secondary">Pérdida Diaria Est.</span>
+<span class="material-symbols-outlined text-status-danger-text text-[20px]">trending_down</span>
+</div>
+<div class="my-space-sm">
+<span class="font-headline-xl text-headline-xl text-status-danger-text">-176.00 <span class="text-label-lg text-text-primary">Bs/día</span></span>
+<span class="font-body-sm text-body-sm text-text-secondary block mt-0.5">Calculado sobre 100 porciones/día</span>
+</div>
+<span class="font-label-sm text-[11px] text-status-danger-text bg-status-danger-bg px-2 py-1 rounded-DEFAULT border border-border-dark font-bold">Fuga proyectada: ~5.280 Bs/mes</span>
+</div>
+<!-- KPI 4 -->
+<div class="bg-surface-card border-2 border-border-dark rounded-xl p-space-md shadow-[4px_4px_0px_#1C1917] flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase text-text-secondary">Amortiguador Barra</span>
+<span class="bg-status-success-bg text-status-success-text border-2 border-border-dark px-1.5 py-0.5 rounded-lg font-label-sm text-[11px] font-bold">Saludable</span>
+</div>
+<div class="my-space-sm">
+<span class="font-headline-md text-headline-md text-status-success-text">+70.2% Margen</span>
+<span class="font-body-sm text-body-sm text-text-secondary block mt-0.5">Sodas (72%) y Jugos (68.5%)</span>
+</div>
+<div class="flex items-center gap-1 text-[11px] font-label-sm text-text-secondary bg-surface-container-low px-2 py-1 rounded-DEFAULT border border-border-dark">
+<span class="material-symbols-outlined text-status-success-text text-[14px]">check_circle</span>
+<span>Compensa 34% del déficit de carne</span>
+</div>
+</div>
+</div>
+<!-- Main Content Grid: Table + Side Detail Panel -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg items-start">
+<!-- Left: Dishes Cost & Margin Table (7 cols on XL) -->
+<div class="xl:col-span-7 bg-surface-card border-2 border-border-dark rounded-xl shadow-[4px_4px_0px_#1C1917] overflow-hidden flex flex-col">
+<div class="p-space-md bg-surface-container-low border-b-2 border-border-dark flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[22px]">table_restaurant</span>
+<span class="font-headline-sm text-headline-sm uppercase text-text-primary">Matriz de Precios y Escandallos</span>
+</div>
+<span class="font-label-sm text-label-sm text-text-secondary bg-surface-card px-2 py-0.5 border border-border-dark rounded-lg">5 productos monitoreados</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high border-b-2 border-border-dark font-label-sm text-label-sm uppercase text-text-secondary">
+<th class="p-space-sm pl-space-md">Producto</th>
+<th class="p-space-sm text-right">P. Venta</th>
+<th class="p-space-sm text-right">Costo Ant.</th>
+<th class="p-space-sm text-right">Costo Act.</th>
+<th class="p-space-sm text-right">Margen</th>
+<th class="p-space-sm text-center">Variación</th>
+<th class="p-space-sm text-center">Estado</th>
+<th class="p-space-sm pr-space-md text-center">Acción</th>
+</tr>
+</thead>
+<tbody class="divide-y-2 divide-border-dark font-body-sm text-body-sm">
+<!-- Row 1: Silpancho Clásico (Selected by default) -->
+<tr class="dish-row bg-surface-container-high border-l-4 border-l-primary hover:bg-surface-container transition-colors" id="row-silpancho">
+<td class="p-space-sm pl-space-md">
+<div class="flex items-center gap-space-xs">
+<div class="w-8 h-8 rounded-lg bg-primary-fixed border border-border-dark flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[18px]">dinner_dining</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-text-primary">Silpancho Clásico</span>
+<span class="bg-tag-dinein-bg text-tag-dinein-text font-label-sm text-[9px] px-1 py-0.2 rounded-DEFAULT w-max border border-border-dark uppercase font-bold">Cocina</span>
+</div>
+</div>
+</td>
+<td class="p-space-sm text-right font-metric-num text-label-md font-bold">25.00 Bs</td>
+<td class="p-space-sm text-right text-text-secondary font-metric-num">9.60 Bs</td>
+<td class="p-space-sm text-right font-metric-num text-status-danger-text font-bold">10.80 Bs</td>
+<td class="p-space-sm text-right font-metric-num font-bold">56.8%</td>
+<td class="p-space-sm text-center font-metric-num text-status-danger-text font-bold">↓ -4.8%</td>
+<td class="p-space-sm text-center">
+<span class="bg-status-danger-bg text-status-danger-text border border-border-dark px-1.5 py-0.5 rounded-DEFAULT font-label-sm text-[10px] font-bold uppercase whitespace-nowrap">¡Crítico!</span>
+</td>
+<td class="p-space-sm pr-space-md text-center">
+<button class="px-2 py-1 bg-primary text-on-primary border border-border-dark rounded-lg font-label-sm text-[11px] shadow-[2px_2px_0px_#1C1917] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer" onclick="switchRecipeView('silpancho')">Ver Ficha</button>
+</td>
+</tr>
+<!-- Row 2: Pique Macho -->
+<tr class="dish-row hover:bg-surface-container-low transition-colors" id="row-pique">
+<td class="p-space-sm pl-space-md">
+<div class="flex items-center gap-space-xs">
+<div class="w-8 h-8 rounded-lg bg-secondary-fixed border border-border-dark flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary text-[18px]">ramen_dining</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-text-primary">Pique Macho</span>
+<span class="bg-tag-dinein-bg text-tag-dinein-text font-label-sm text-[9px] px-1 py-0.2 rounded-DEFAULT w-max border border-border-dark uppercase font-bold">Cocina</span>
+</div>
+</div>
+</td>
+<td class="p-space-sm text-right font-metric-num text-label-md font-bold">45.00 Bs</td>
+<td class="p-space-sm text-right text-text-secondary font-metric-num">22.50 Bs</td>
+<td class="p-space-sm text-right font-metric-num text-status-danger-text font-bold">24.90 Bs</td>
+<td class="p-space-sm text-right font-metric-num font-bold">44.7%</td>
+<td class="p-space-sm text-center font-metric-num text-status-danger-text font-bold">↓ -5.3%</td>
+<td class="p-space-sm text-center">
+<span class="bg-status-danger-bg text-status-danger-text border border-border-dark px-1.5 py-0.5 rounded-DEFAULT font-label-sm text-[10px] font-bold uppercase whitespace-nowrap">¡Crítico!</span>
+</td>
+<td class="p-space-sm pr-space-md text-center">
+<button class="px-2 py-1 bg-surface-container-lowest text-text-primary border border-border-dark rounded-lg font-label-sm text-[11px] shadow-[2px_2px_0px_#1C1917] active:translate-x-0.5 active:translate-y-0.5 hover:bg-surface-container-high cursor-pointer" onclick="switchRecipeView('pique')">Ver Ficha</button>
+</td>
+</tr>
+<!-- Row 3: Trancapecho -->
+<tr class="dish-row hover:bg-surface-container-low transition-colors" id="row-trancapecho">
+<td class="p-space-sm pl-space-md">
+<div class="flex items-center gap-space-xs">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high border border-border-dark flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-text-primary text-[18px]">lunch_dining</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-text-primary">Trancapecho</span>
+<span class="bg-tag-dinein-bg text-tag-dinein-text font-label-sm text-[9px] px-1 py-0.2 rounded-DEFAULT w-max border border-border-dark uppercase font-bold">Cocina</span>
+</div>
+</div>
+</td>
+<td class="p-space-sm text-right font-metric-num text-label-md font-bold">18.00 Bs</td>
+<td class="p-space-sm text-right text-text-secondary font-metric-num">7.20 Bs</td>
+<td class="p-space-sm text-right font-metric-num text-status-warning-text font-bold">7.75 Bs</td>
+<td class="p-space-sm text-right font-metric-num font-bold">56.9%</td>
+<td class="p-space-sm text-center font-metric-num text-status-warning-text font-bold">↓ -3.1%</td>
+<td class="p-space-sm text-center">
+<span class="bg-status-warning-bg text-status-warning-text border border-border-dark px-1.5 py-0.5 rounded-DEFAULT font-label-sm text-[10px] font-bold uppercase whitespace-nowrap">Alerta</span>
+</td>
+<td class="p-space-sm pr-space-md text-center">
+<button class="px-2 py-1 bg-surface-container-lowest text-text-primary border border-border-dark rounded-lg font-label-sm text-[11px] shadow-[2px_2px_0px_#1C1917] active:translate-x-0.5 active:translate-y-0.5 hover:bg-surface-container-high cursor-pointer" onclick="switchRecipeView('trancapecho')">Ver Ficha</button>
+</td>
+</tr>
+<!-- Row 4: Jugo de Naranja -->
+<tr class="dish-row hover:bg-surface-container-low transition-colors" id="row-jugo">
+<td class="p-space-sm pl-space-md">
+<div class="flex items-center gap-space-xs">
+<div class="w-8 h-8 rounded-lg bg-secondary-fixed-dim border border-border-dark flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-secondary-fixed-variant text-[18px]">local_drink</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-text-primary">Jugo de Naranja 500ml</span>
+<span class="bg-tag-takeaway-bg text-tag-takeaway-text font-label-sm text-[9px] px-1 py-0.2 rounded-DEFAULT w-max border border-border-dark uppercase font-bold">Barra</span>
+</div>
+</div>
+</td>
+<td class="p-space-sm text-right font-metric-num text-label-md font-bold">8.00 Bs</td>
+<td class="p-space-sm text-right text-text-secondary font-metric-num">2.50 Bs</td>
+<td class="p-space-sm text-right font-metric-num text-status-success-text font-bold">2.52 Bs</td>
+<td class="p-space-sm text-right font-metric-num font-bold">68.5%</td>
+<td class="p-space-sm text-center font-metric-num text-text-secondary font-bold">→ 0.0%</td>
+<td class="p-space-sm text-center">
+<span class="bg-status-success-bg text-status-success-text border border-border-dark px-1.5 py-0.5 rounded-DEFAULT font-label-sm text-[10px] font-bold uppercase whitespace-nowrap">Saludable</span>
+</td>
+<td class="p-space-sm pr-space-md text-center">
+<button class="px-2 py-1 bg-surface-container-lowest text-text-primary border border-border-dark rounded-lg font-label-sm text-[11px] shadow-[2px_2px_0px_#1C1917] active:translate-x-0.5 active:translate-y-0.5 hover:bg-surface-container-high cursor-pointer" onclick="switchRecipeView('jugo')">Ver Ficha</button>
+</td>
+</tr>
+<!-- Row 5: Soda Personal -->
+<tr class="dish-row hover:bg-surface-container-low transition-colors" id="row-soda">
+<td class="p-space-sm pl-space-md">
+<div class="flex items-center gap-space-xs">
+<div class="w-8 h-8 rounded-lg bg-surface-container-highest border border-border-dark flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-text-primary text-[18px]">sports_bar</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-text-primary">Soda Personal 300ml</span>
+<span class="bg-tag-takeaway-bg text-tag-takeaway-text font-label-sm text-[9px] px-1 py-0.2 rounded-DEFAULT w-max border border-border-dark uppercase font-bold">Barra</span>
+</div>
+</div>
+</td>
+<td class="p-space-sm text-right font-metric-num text-label-md font-bold">6.00 Bs</td>
+<td class="p-space-sm text-right text-text-secondary font-metric-num">1.68 Bs</td>
+<td class="p-space-sm text-right font-metric-num text-status-success-text font-bold">1.68 Bs</td>
+<td class="p-space-sm text-right font-metric-num font-bold">72.0%</td>
+<td class="p-space-sm text-center font-metric-num text-text-secondary font-bold">→ 0.0%</td>
+<td class="p-space-sm text-center">
+<span class="bg-status-success-bg text-status-success-text border border-border-dark px-1.5 py-0.5 rounded-DEFAULT font-label-sm text-[10px] font-bold uppercase whitespace-nowrap">Saludable</span>
+</td>
+<td class="p-space-sm pr-space-md text-center">
+<button class="px-2 py-1 bg-surface-container-lowest text-text-primary border border-border-dark rounded-lg font-label-sm text-[11px] shadow-[2px_2px_0px_#1C1917] active:translate-x-0.5 active:translate-y-0.5 hover:bg-surface-container-high cursor-pointer" onclick="switchRecipeView('soda')">Ver Ficha</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-space-md bg-surface-container-low border-t-2 border-border-dark flex items-center justify-between text-body-sm text-text-secondary">
+<span>* Costos calculados a precios vigentes de mercado La Cancha, Cochabamba.</span>
+<span class="font-label-sm text-primary font-bold">Actualizado hoy a las 11:30 AM</span>
+</div>
+</div>
+<!-- Right: Detailed Escandallo & Recipe Panel (5 cols on XL) -->
+<div class="xl:col-span-5 bg-surface-card border-2 border-border-dark rounded-xl shadow-[4px_4px_0px_#1C1917] flex flex-col overflow-hidden">
+<!-- Header -->
+<div class="p-space-md bg-primary-container text-on-primary border-b-2 border-border-dark flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[22px]">receipt_long</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm uppercase tracking-tight leading-tight">Escandallo Detallado</span>
+<span class="font-label-sm text-[11px] opacity-90">Silpancho Clásico • Precio Venta: 25.00 Bs</span>
+</div>
+</div>
+<span class="bg-surface-card text-text-primary font-label-sm text-[11px] px-2 py-0.5 rounded-lg border-2 border-border-dark uppercase font-bold shadow-[2px_2px_0px_#1C1917]">Receta #01</span>
+</div>
+<!-- Recipe Ingredient Table -->
+<div class="p-space-md flex flex-col gap-space-md">
+<!-- Critical Item Callout -->
+<div class="bg-status-danger-bg border-2 border-border-dark rounded-xl p-space-sm flex flex-col gap-1 shadow-[2px_2px_0px_#1C1917]">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-status-danger-text uppercase font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">priority_high</span> Insumo Crítico Afectado
+              </span>
+<span class="bg-status-danger-border text-on-primary text-[10px] font-bold px-1.5 py-0.5 rounded-DEFAULT uppercase">48,00 → 56,00 Bs/kg</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-primary">
+              Carne de res (Pulpa suave): <strong>220 g por plato</strong>. El costo de este ingrediente pasó de <strong>10.56 Bs</strong> a <strong>12.32 Bs</strong> (+1.76 Bs por plato servido).
+            </p>
+</div>
+<!-- Recipe List -->
+<div class="border-2 border-border-dark rounded-xl overflow-hidden shadow-[2px_2px_0px_#1C1917]">
+<div class="bg-surface-container-high p-2 border-b-2 border-border-dark font-label-sm text-[11px] uppercase text-text-secondary flex justify-between font-bold">
+<span>Ingrediente</span>
+<div class="flex gap-space-md">
+<span>Rendimiento</span>
+<span>Costo Unit.</span>
+</div>
+</div>
+<div class="divide-y border-border-dark font-body-sm text-body-sm">
+<!-- Item 1 (Impacted) -->
+<div class="p-2.5 bg-status-danger-bg flex items-center justify-between font-bold">
+<div class="flex flex-col">
+<span class="text-text-primary flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-status-danger-border"></span>
+                    Carne de res (Pulpa)
+                  </span>
+<span class="font-label-sm text-[10px] text-status-danger-text uppercase pl-3">¡Alza de +1.76 Bs!</span>
+</div>
+<div class="flex items-center gap-space-md text-right">
+<span class="text-text-secondary font-metric-num text-xs">220 g @ 56.00/kg</span>
+<span class="font-metric-num text-status-danger-text text-label-md">12.32 Bs</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="p-2.5 bg-surface-card flex items-center justify-between">
+<span class="text-text-primary">Arroz Grano de Oro</span>
+<div class="flex items-center gap-space-md text-right">
+<span class="text-text-secondary font-metric-num text-xs">150 g @ 9.50/kg</span>
+<span class="font-metric-num text-text-primary font-bold">1.43 Bs</span>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="p-2.5 bg-surface-card flex items-center justify-between">
+<span class="text-text-primary">Papa Imilla seleccionada</span>
+<div class="flex items-center gap-space-md text-right">
+<span class="text-text-secondary font-metric-num text-xs">200 g @ 4.00/kg</span>
+<span class="font-metric-num text-text-primary font-bold">0.80 Bs</span>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="p-2.5 bg-surface-card flex items-center justify-between">
+<span class="text-text-primary">Huevo de granja (Frito)</span>
+<div class="flex items-center gap-space-md text-right">
+<span class="text-text-secondary font-metric-num text-xs">1 unid @ 0.90 c/u</span>
+<span class="font-metric-num text-text-primary font-bold">0.90 Bs</span>
+</div>
+</div>
+<!-- Item 5 -->
+<div class="p-2.5 bg-surface-card flex items-center justify-between">
+<span class="text-text-primary">Pan molido / marraqueta</span>
+<div class="flex items-center gap-space-md text-right">
+<span class="text-text-secondary font-metric-num text-xs">50 g estándar</span>
+<span class="font-metric-num text-text-primary font-bold">0.50 Bs</span>
+</div>
+</div>
+<!-- Item 6 -->
+<div class="p-2.5 bg-surface-card flex items-center justify-between">
+<span class="text-text-primary">Sarsa fresca (Tomate, Cebolla, Locoto)</span>
+<div class="flex items-center gap-space-md text-right">
+<span class="text-text-secondary font-metric-num text-xs">80 g picado</span>
+<span class="font-metric-num text-text-primary font-bold">0.65 Bs</span>
+</div>
+</div>
+<!-- Item 7 -->
+<div class="p-2.5 bg-surface-card flex items-center justify-between">
+<span class="text-text-primary">Aceite vegetal comestible</span>
+<div class="flex items-center gap-space-md text-right">
+<span class="text-text-secondary font-metric-num text-xs">30 ml absorción</span>
+<span class="font-metric-num text-text-primary font-bold">0.35 Bs</span>
+</div>
+</div>
+</div>
+<!-- Total Cost Summary Footer -->
+<div class="p-space-sm bg-surface-container-high border-t-2 border-border-dark flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase text-text-primary">Costo Total del Plato:</span>
+<div class="flex items-center gap-space-xs">
+<span class="font-body-sm text-text-secondary line-through">15.19 Bs</span>
+<span class="font-metric-num text-headline-sm text-primary font-bold">16.95 Bs</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-text-secondary">Margen Neto resultante (c/ MO y Gas):</span>
+<span class="font-metric-num font-bold text-status-danger-text">32.2% <span class="text-text-secondary font-normal">(Bruto: 56.8%)</span></span>
+</div>
+</div>
+</div>
+<!-- Profitability Management Actions -->
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<span class="font-label-sm text-label-sm uppercase text-text-secondary">Acciones Recomendadas por el Sistema:</span>
+<!-- Primary Action with IA Sparkle -->
+<button class="w-full min-h-12 bg-primary-container text-on-primary border-2 border-border-dark rounded-xl px-space-md py-2.5 font-label-md text-label-md shadow-[4px_4px_0px_#1C1917] hover:opacity-95 active:translate-x-0.5 active:translate-y-0.5 active:shadow-[2px_2px_0px_#1C1917] transition-all flex items-center justify-between text-left cursor-pointer">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+<span>Sugerir Nuevo Precio de Venta (IA: 27.00 Bs)</span>
+</div>
+<span class="bg-on-primary-container text-on-primary font-label-sm text-[10px] px-2 py-0.5 rounded-DEFAULT font-bold uppercase">Restaura 60%</span>
+</button>
+<!-- Secondary Action -->
+<button class="w-full min-h-12 bg-surface-container-lowest text-text-primary border-2 border-border-dark rounded-xl px-space-md py-2.5 font-label-md text-label-md shadow-[3px_3px_0px_#1C1917] hover:bg-surface-container-high active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#1C1917] transition-all flex items-center justify-between text-left cursor-pointer">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">store</span>
+<span>Mantener 25.00 Bs y Buscar Proveedor Alternativo</span>
+</div>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+<!-- Tertiary Action -->
+<button class="w-full py-2 bg-surface-container-high text-text-primary border-2 border-border-dark rounded-xl font-label-sm text-label-sm shadow-[2px_2px_0px_#1C1917] hover:bg-surface-container-highest active:translate-x-0.5 active:translate-y-0.5 active:shadow-[0px_0px_0px_#1C1917] transition-all cursor-pointer">
+              Guardar Ajuste Manual de Gramajes de Receta
+            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Contextual Helper: AI Supplier Benchmarking -->
+<div class="bg-ai-surface border-2 border-border-dark rounded-xl p-space-md shadow-[4px_4px_0px_#1C1917] flex flex-col md:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 bg-tertiary border-2 border-border-dark rounded-xl flex items-center justify-center shrink-0 shadow-[2px_2px_0px_#1C1917]">
+<span class="material-symbols-outlined text-on-tertiary text-[20px]">lightbulb</span>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm text-tertiary uppercase block">Copiloto de Compras Cochabamba: Alternativas de Carne</span>
+<p class="font-body-sm text-body-sm text-text-secondary mt-0.5">
+            Distribuidora "El Chaqueño" (Av. Barrientos) cotiza pulpa a <strong>50,50 Bs/kg</strong> por compras superiores a 30 kg. Reduciría el impacto a solo +0,55 Bs por Silpancho.
+          </p>
+</div>
+</div>
+<button class="bg-tertiary text-on-tertiary border-2 border-border-dark rounded-xl px-space-md py-2 font-label-md text-label-md shadow-[3px_3px_0px_#1C1917] hover:bg-tertiary-container active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#1C1917] transition-all whitespace-nowrap cursor-pointer">
+        Contactar Proveedor Ahora
+      </button>
+</div>
+</div>
+</div></main></div></body></html>

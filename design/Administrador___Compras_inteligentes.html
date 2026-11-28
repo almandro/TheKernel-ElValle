@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"status-danger-bg":"#FEE2E2","secondary-fixed":"#ffddb8","tertiary":"#463ccd","primary-container":"#c2410c","surface":"#fff8f5","status-success-border":"#15803D","surface-container-high":"#eee7e3","surface-container":"#f4ece8","surface-container-lowest":"#ffffff","secondary-container":"#fea619","secondary-fixed-dim":"#ffb95f","surface-canvas":"#FAF9F6","on-primary-fixed-variant":"#832600","surface-container-low":"#faf2ee","status-danger-border":"#DC2626","outline-variant":"#e1bfb5","on-tertiary-container":"#f2eeff","status-warning-bg":"#FEF3C7","on-secondary":"#ffffff","status-danger-text":"#DC2626","on-tertiary-fixed-variant":"#372abf","inverse-on-surface":"#f7efeb","error":"#ba1a1a","surface-tint":"#ac3400","on-secondary-container":"#684000","on-error":"#ffffff","surface-variant":"#e9e1dd","on-background":"#1e1b19","tag-dinein-bg":"#DBEAFE","on-secondary-fixed-variant":"#653e00","text-primary":"#1C1917","tertiary-fixed":"#e3dfff","tertiary-container":"#6058e7","secondary":"#855300","surface-bright":"#fff8f5","tag-takeaway-bg":"#FFEDD5","surface-dim":"#e0d8d5","status-warning-border":"#B45309","surface-card":"#FFFFFF","on-error-container":"#93000a","status-success-text":"#15803D","on-primary-container":"#ffece7","outline":"#8d7168","tertiary-fixed-dim":"#c3c0ff","on-tertiary":"#ffffff","on-primary-fixed":"#390c00","ai-surface":"#EEF2FF","text-secondary":"#57534E","inverse-surface":"#33302d","background":"#fff8f5","inverse-primary":"#ffb59d","border-dark":"#1C1917","tag-dinein-text":"#1E3A8A","status-warning-text":"#B45309","primary-fixed-dim":"#ffb59d","on-tertiary-fixed":"#100069","tag-takeaway-text":"#7C2D12","primary":"#9b2f00","on-surface":"#1e1b19","on-surface-variant":"#59413a","primary-fixed":"#ffdbd0","error-container":"#ffdad6","on-secondary-fixed":"#2a1700","on-primary":"#ffffff","status-success-bg":"#DCFCE7","surface-container-highest":"#e9e1dd"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-sm":"0.5rem","space-xs":"0.25rem","gutter":"1rem","margin-lg":"2rem","margin-md":"1.5rem","space-lg":"1.5rem","margin":"1rem","space-md":"1rem","space-xl":"2rem","gutter-lg":"1.5rem"},"fontFamily":{"headline-xl":["Plus Jakarta Sans"],"body-sm":["Inter"],"body-lg":["Inter"],"metric-num":["Inter"],"headline-md":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"body-md":["Inter"],"label-md":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"]},"fontSize":{"headline-xl":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"800"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"metric-num":["20px",{"lineHeight":"24px","fontWeight":"700"}],"headline-md":["22px",{"lineHeight":"28px","fontWeight":"700"}],"headline-lg":["28px",{"lineHeight":"36px","letterSpacing":"-0.015em","fontWeight":"800"}],"headline-sm":["18px",{"lineHeight":"24px","fontWeight":"700"}],"label-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"label-md":["14px",{"lineHeight":"18px","fontWeight":"700"}],"label-lg":["16px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"700"}]}}}};</script></head><body class="bg-surface-canvas font-body-md text-text-primary min-h-screen"><header class="fixed top-0 left-0 right-0 h-16 z-50 bg-surface-card border-b-2 border-border-dark flex items-center justify-between px-4 select-none"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 bg-primary border-2 border-border-dark rounded-xl flex items-center justify-center shadow-[2px_2px_0px_#1C1917]"><span class="material-symbols-outlined text-on-primary text-[22px]">skillet</span></div><div class="flex flex-col"><div class="flex items-center gap-space-xs"><span class="font-headline-sm text-headline-sm uppercase text-text-primary tracking-tight">El Valle</span><span class="bg-secondary-fixed border border-border-dark text-on-secondary-fixed font-label-sm text-[10px] px-1.5 py-0.5 rounded-lg uppercase tracking-wide">CBBA 2026</span></div><span class="font-label-sm text-[10px] text-text-secondary leading-none uppercase">Hackathon Edition • Silpanchería</span></div></div><nav class="flex items-center gap-space-xs bg-surface-container-high p-1 rounded-xl border-2 border-border-dark" data-active-classes="bg-primary-container text-on-primary font-headline-sm border-2 border-border-dark shadow-[2px_2px_0px_#1C1917]"><a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-text-secondary hover:text-text-primary transition-all" data-path="mesero-caja" href="#">Mesero / Caja</a><a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-text-secondary hover:text-text-primary transition-all" data-path="cocina-barra" href="#">Cocina / Barra</a><a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-text-secondary hover:text-text-primary transition-all" data-path="administrador" href="#">Administrador</a></nav></div><div class="flex items-center gap-space-md"><div class="hidden md:flex items-center gap-space-xs px-space-sm py-1 bg-surface-container-lowest border-2 border-border-dark rounded-xl shadow-[2px_2px_0px_#1C1917]"><span class="material-symbols-outlined text-primary text-[18px]">local_fire_department</span><span class="font-label-sm text-label-sm uppercase text-text-secondary">Hora Pico:</span><span class="font-metric-num text-metric-num text-primary">13:42</span></div><div class="flex items-center gap-space-xs bg-surface-container-lowest border-2 border-border-dark rounded-xl px-2.5 py-1 shadow-[2px_2px_0px_#1C1917]"><div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-status-success-border animate-pulse"></span><span class="font-label-sm text-label-sm text-status-success-text">En línea</span></div><span class="text-border-dark font-bold text-xs">|</span><div class="flex items-center gap-1 text-tertiary font-label-sm text-label-sm"><span class="material-symbols-outlined text-[16px]">sync</span><span class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-1 rounded-DEFAULT font-bold text-[11px]">3 pend.</span></div></div><div class="flex items-center pl-space-xs border-l-2 border-border-dark"><div class="w-9 h-9 rounded-full bg-primary border-2 border-border-dark flex items-center justify-center shadow-[2px_2px_0px_#1C1917] cursor-pointer active:translate-x-0.5 active:translate-y-0.5"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><aside class="fixed left-0 top-16 bottom-0 w-64 bg-surface-card border-r-2 border-border-dark z-40 flex flex-col justify-between p-space-md"><div class="flex flex-col gap-space-md"><div class="px-2 py-1 bg-surface-container-low border border-border-dark rounded-lg flex items-center justify-between"><span class="font-label-sm text-label-sm uppercase text-text-secondary">Estación Actual</span><span class="font-label-sm text-label-sm font-bold text-primary">KDS Principal</span></div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary shadow-[3px_3px_0px_#1C1917]"><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl border-2 border-border-dark font-label-md text-label-md text-text-secondary hover:bg-surface-container-high hover:text-text-primary transition-all" data-path="cocina-barra" href="#"><span class="material-symbols-outlined text-[20px]">skillet</span>Cocina / KDS</a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl border-2 border-border-dark font-label-md text-label-md text-text-secondary hover:bg-surface-container-high hover:text-text-primary transition-all" data-path="barra-bebidas" href="#"><span class="material-symbols-outlined text-[20px]">local_bar</span>Barra &amp; Bebidas</a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl border-2 border-border-dark font-label-md text-label-md text-text-secondary hover:bg-surface-container-high hover:text-text-primary transition-all" data-path="cola-pedidos" href="#"><span class="material-symbols-outlined text-[20px]">format_list_numbered</span>Cola de Pedidos</a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl border-2 border-border-dark font-label-md text-label-md text-text-secondary hover:bg-surface-container-high hover:text-text-primary transition-all" data-path="historial-despachos" href="#"><span class="material-symbols-outlined text-[20px]">fact_check</span>Despachados</a></nav></div><div class="flex flex-col gap-space-sm"><div class="p-space-sm bg-surface-container-low border-2 border-border-dark rounded-xl flex items-center gap-space-sm shadow-[2px_2px_0px_#1C1917]"><span class="material-symbols-outlined text-secondary text-[22px]">timer</span><div class="flex flex-col"><span class="font-label-sm text-[10px] text-text-secondary uppercase">T. Promedio Hoy</span><span class="font-metric-num text-label-lg text-text-primary">11m 40s</span></div></div><div class="p-space-sm bg-ai-surface border-2 border-border-dark rounded-xl shadow-[2px_2px_0px_#1C1917] flex items-center justify-between"><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-tertiary text-[18px]">auto_awesome</span><span class="font-label-sm text-label-sm text-tertiary">IA El Valle</span></div><span class="font-label-sm text-[10px] bg-tertiary-fixed text-on-tertiary-fixed-variant px-1 rounded-DEFAULT font-bold">Óptimo</span></div></div></aside><div class="pl-64"><main class="relative pt-16 bg-surface-canvas min-h-screen"><div class="flex flex-col w-full p-margin-md md:p-margin-lg space-y-space-lg">
+<!-- Header Section with Neo-Brutalist Badge and Context -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="bg-tertiary text-on-tertiary font-label-md text-label-md px-3 py-1 rounded-xl shadow-[2px_2px_0px_#1C1917] flex items-center gap-1.5 uppercase tracking-wide">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+          IA Copiloto Abastecimiento
+        </span>
+<span class="bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm px-2.5 py-1 rounded-xl shadow-[1.5px_1.5px_0px_#1C1917] uppercase">
+          Kárdex Dinámico CBBA
+        </span>
+</div>
+<div class="flex items-center gap-space-xs text-text-secondary font-label-sm text-label-sm bg-surface-container-high px-3 py-1 rounded-lg">
+<span class="material-symbols-outlined text-[16px] text-tertiary">update</span>
+        Cálculo predictivo ejecutado a las 13:42 (Hora Pico)
+      </div>
+</div>
+<div class="flex flex-col">
+<h1 class="font-headline-lg text-headline-lg uppercase text-text-primary tracking-tight">
+        Compras Inteligentes y Abastecimiento Predictivo
+      </h1>
+<p class="font-body-md text-body-md text-text-secondary max-w-4xl mt-1">
+        Optimización algorítmica de órdenes basada en ritmo de venta en hora pico, inventario en tiempo real y volatilidad de precios en Cochabamba.
+      </p>
+</div>
+</section>
+<!-- Banner Superior de Resumen de Impacto Financiero y Operativo -->
+<section class="bg-surface-card rounded-xl p-space-md shadow-[4px_4px_0px_#1C1917] relative overflow-hidden">
+<div class="absolute -right-12 -top-12 w-48 h-48 bg-primary/5 rounded-full pointer-events-none"></div>
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md relative z-10">
+<!-- Metrics Group -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md flex-1">
+<!-- Metric 1: Financial Impact -->
+<div class="flex items-start gap-space-sm p-space-sm bg-status-success-bg rounded-lg">
+<div class="w-12 h-12 bg-status-success-border text-on-primary rounded-lg flex items-center justify-center shadow-[2px_2px_0px_#1C1917] shrink-0">
+<span class="material-symbols-outlined text-[26px]">savings</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-status-success-text uppercase font-bold">Ahorro Estimado con IA Hoy</span>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-text-primary">84.00 Bs</span>
+<span class="font-label-sm text-label-sm text-status-success-text font-bold bg-surface-card px-1.5 py-0.5 rounded shadow-[1px_1px_0px_#1C1917]">
+                -21.5% vs tradicional
+              </span>
+</div>
+<span class="font-body-sm text-body-sm text-text-secondary mt-0.5">Optimización en volumen y selección de proveedor local</span>
+</div>
+</div>
+<!-- Metric 2: Operational Risk -->
+<div class="flex items-start gap-space-sm p-space-sm bg-ai-surface rounded-lg">
+<div class="w-12 h-12 bg-tertiary text-on-tertiary rounded-lg flex items-center justify-center shadow-[2px_2px_0px_#1C1917] shrink-0">
+<span class="material-symbols-outlined text-[26px]">shield_with_heart</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-tertiary uppercase font-bold">Riesgo de Desabastecimiento</span>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-text-primary">Turno Tarde / Noche Protegido</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-secondary mt-0.5">2 insumos críticos abastecidos antes de las 15:00</span>
+</div>
+</div>
+</div>
+<!-- Quick Global Actions -->
+<div class="flex flex-col sm:flex-row items-center gap-space-sm shrink-0">
+<button class="w-full sm:w-auto min-h-12 px-space-md py-2.5 bg-primary-container text-on-primary font-label-md text-label-md rounded-lg shadow-[4px_4px_0px_#1C1917] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#1C1917] active:translate-x-[4px] active:translate-y-[4px] active:shadow-[0px_0px_0px_#1C1917] transition-all flex items-center justify-center gap-2" id="btn-approve-all" onclick="approveAllSuggestions()">
+<span class="material-symbols-outlined text-[20px]">done_all</span>
+          Aprobar Todas las Sugeridas
+        </button>
+<button class="w-full sm:w-auto min-h-12 px-space-md py-2.5 bg-surface-container-lowest text-text-primary font-label-md text-label-md rounded-lg shadow-[3px_3px_0px_#1C1917] hover:bg-surface-container-high transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-text-secondary">tune</span>
+          Configurar Parámetros IA
+        </button>
+</div>
+</div>
+</section>
+<!-- LIST OF INTELLIGENT PURCHASE RECOMMENDATIONS -->
+<div class="flex flex-col space-y-space-lg">
+<!-- TARJETA 1: CARNE DE RES (Pulpa para Silpancho y Pique Macho) -->
+<article class="bg-surface-card rounded-xl p-space-md lg:p-space-lg shadow-[4px_4px_0px_#1C1917] flex flex-col space-y-space-md transition-all" id="card-carne">
+<!-- Top Meta Row -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm pb-space-sm border-b border-surface-container-high">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary shadow-[2px_2px_0px_#1C1917] shrink-0">
+<span class="material-symbols-outlined text-[28px]">restaurant</span>
+</div>
+<div>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-headline-sm text-headline-sm uppercase text-text-primary">Carne de Res</span>
+<span class="font-label-sm text-label-sm text-text-secondary bg-surface-container px-2 py-0.5 rounded">Pulpa Silpancho &amp; Pique</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-secondary">SKU: INS-CR-002 • Consumo diario promedio: 7.8 kg</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm self-start md:self-auto">
+<span class="px-3 py-1 bg-status-warning-bg text-status-warning-text font-label-sm text-label-sm rounded-full shadow-[1.5px_1.5px_0px_#1C1917] uppercase flex items-center gap-1.5 font-bold" id="badge-carne">
+<span class="w-2 h-2 rounded-full bg-status-warning-border animate-ping"></span>
+            Pendiente de Revisión
+          </span>
+</div>
+</div>
+<!-- Critical Alert Pill -->
+<div class="p-space-sm bg-status-danger-bg rounded-lg flex items-center gap-space-sm shadow-[2px_2px_0px_#1C1917]">
+<span class="material-symbols-outlined text-status-danger-text text-[24px]">crisis_alert</span>
+<div class="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+<span class="font-label-md text-label-md text-status-danger-text font-bold">
+            Stock crítico actual: 440 g (quiebre proyectado a las 14:15)
+          </span>
+<span class="font-body-sm text-body-sm text-status-danger-text font-medium">
+            Velocidad actual: ~1.2 kg/hora en almuerzo pico
+          </span>
+</div>
+</div>
+<!-- Comparative Side-by-Side: Traditional vs IA -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-md">
+<!-- Left: Regla Tradicional -->
+<div class="p-space-md bg-surface-container-low rounded-xl flex flex-col justify-between shadow-[2px_2px_0px_#1C1917] opacity-90">
+<div class="flex flex-col space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase text-text-secondary font-bold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">history</span>
+                Regla Tradicional (Fija)
+              </span>
+<span class="text-body-sm text-text-secondary font-medium">Criterio estático semanal</span>
+</div>
+<div class="mt-2 space-y-2">
+<div class="flex justify-between items-baseline py-1 border-b border-surface-container">
+<span class="font-body-md text-body-md text-text-secondary">Estrategia:</span>
+<span class="font-label-md text-label-md text-text-primary text-right">Reponer a nivel fijo bajo stock mín.</span>
+</div>
+<div class="flex justify-between items-baseline py-1 border-b border-surface-container">
+<span class="font-body-md text-body-md text-text-secondary">Cantidad sugerida fija:</span>
+<span class="font-label-lg text-label-lg text-text-primary">5.0 kg</span>
+</div>
+<div class="flex justify-between items-baseline py-1 border-b border-surface-container">
+<span class="font-body-md text-body-md text-text-secondary">Proveedor habitual:</span>
+<span class="font-label-md text-label-md text-text-primary">Carnes del Valle (56.00 Bs/kg)</span>
+</div>
+<div class="flex justify-between items-baseline py-1 border-b border-surface-container">
+<span class="font-body-md text-body-md text-text-secondary">Frecuencia / Llegada:</span>
+<span class="font-body-md text-body-md text-text-secondary">Pedido fijo semanal (mañana tarde)</span>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-surface-container flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase">Costo Total Estimado:</span>
+<span class="font-headline-sm text-headline-sm text-text-primary">280.00 Bs</span>
+</div>
+</div>
+<!-- Right: Recomendación IA Optimización -->
+<div class="p-space-md bg-ai-surface rounded-xl flex flex-col justify-between shadow-[3px_3px_0px_#1C1917] relative">
+<div class="absolute -top-3 right-4 bg-tertiary text-on-tertiary font-label-sm text-[11px] px-2.5 py-0.5 rounded-full uppercase shadow-[1.5px_1.5px_0px_#1C1917] font-bold">
+            Algoritmo Optimizado
+          </div>
+<div class="flex flex-col space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase text-tertiary font-bold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">psychology</span>
+                Recomendación IA El Valle
+              </span>
+<span class="font-label-sm text-label-sm text-tertiary bg-tertiary-fixed px-2 py-0.5 rounded">
+                Alta Eficiencia
+              </span>
+</div>
+<div class="mt-2 space-y-2">
+<div class="flex justify-between items-baseline py-1 border-b border-tertiary-fixed">
+<span class="font-body-md text-body-md text-text-secondary">Cantidad calibrada:</span>
+<div class="text-right">
+<span class="font-headline-sm text-headline-sm text-primary">4.0 kg</span>
+<span class="font-body-sm text-body-sm text-text-secondary block">(ajustado a rotación exacta de 48h)</span>
+</div>
+</div>
+<div class="flex justify-between items-baseline py-1 border-b border-tertiary-fixed">
+<span class="font-body-md text-body-md text-text-secondary">Horario de entrega ideal:</span>
+<span class="font-label-md text-label-md text-status-success-text text-right font-bold">
+                  Entrega exprés 14:30 hoy (o mañana 09:30)
+                </span>
+</div>
+<div class="flex justify-between items-baseline py-1 border-b border-tertiary-fixed">
+<span class="font-body-md text-body-md text-text-secondary">Proveedor sugerido:</span>
+<span class="font-label-md text-label-md text-text-primary text-right font-bold">
+                  Distribuidora El Chaqueño (50.50 Bs/kg)
+                </span>
+</div>
+<div class="flex justify-between items-center py-1">
+<span class="font-body-md text-body-md text-text-secondary">Estado del proveedor:</span>
+<span class="font-label-sm text-label-sm text-status-success-text bg-status-success-bg px-2 py-0.5 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">verified</span> Alternativa Verificada
+                </span>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-tertiary-fixed flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-text-secondary uppercase block">Costo Óptimo:</span>
+<span class="font-headline-md text-headline-md text-tertiary">202.00 Bs</span>
+</div>
+<div class="bg-status-success-bg px-3 py-1.5 rounded-lg text-right shadow-[1.5px_1.5px_0px_#1C1917]">
+<span class="font-label-sm text-[11px] text-status-success-text uppercase block font-bold">Ahorro Neto</span>
+<span class="font-label-lg text-label-lg text-status-success-text font-bold">-78.00 Bs (-27.8%)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Reasoning Section: ¿Por qué esta recomendación? -->
+<div class="p-space-md bg-surface-container-low rounded-xl flex flex-col space-y-space-sm">
+<div class="flex items-center gap-space-xs text-text-primary">
+<span class="material-symbols-outlined text-tertiary text-[20px]">help_outline</span>
+<h2 class="font-label-md text-label-md uppercase tracking-wide">¿Por qué esta recomendación?</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm">
+<!-- Factor 1 -->
+<div class="bg-surface-card p-3 rounded-lg shadow-[1.5px_1.5px_0px_#1C1917] flex flex-col">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase">Historial de Salida</span>
+<span class="font-body-md text-body-md text-text-primary mt-1 font-medium">
+              22 silpanchos vendidos promedio en almuerzos recientes (tendencia estable ±3%).
+            </span>
+</div>
+<!-- Factor 2 -->
+<div class="bg-surface-card p-3 rounded-lg shadow-[1.5px_1.5px_0px_#1C1917] flex flex-col">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase">Brecha de Seguridad</span>
+<span class="font-body-md text-body-md text-text-primary mt-1 font-medium">
+              Existencia en 440 g frente al stock mínimo operativo calibrado de 2.000 g.
+            </span>
+</div>
+<!-- Factor 3 with Mini Trend Visualization -->
+<div class="bg-surface-card p-3 rounded-lg shadow-[1.5px_1.5px_0px_#1C1917] flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase">Tendencia de Precio</span>
+<span class="font-label-sm text-[10px] text-status-success-text font-bold bg-status-success-bg px-1 rounded">A la baja</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-secondary mt-0.5">Precio mayorista proyectado a descender -4% la próxima semana.</span>
+</div>
+<!-- Sparkline SVG -->
+<div class="mt-2 h-7 w-full flex items-center">
+<svg class="w-full h-full text-status-success-border" fill="none" preserveaspectratio="none" viewbox="0 0 100 24">
+<path d="M 0,6 L 25,9 L 50,11 L 75,18 L 100,22" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>
+<circle cx="0" cy="6" fill="currentColor" r="2"></circle>
+<circle cx="50" cy="11" fill="currentColor" r="2"></circle>
+<circle cx="100" cy="22" fill="#1C1917" r="3"></circle>
+</svg>
+</div>
+</div>
+</div>
+<!-- Green Benefit Callout -->
+<div class="p-space-sm bg-status-success-bg rounded-lg flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-status-success-text text-[22px]">check_circle</span>
+<span class="font-label-md text-label-md text-status-success-text">
+            Beneficio directo: Ahorro del 27.8% de gasto y cero riesgo de rotura de stock durante el turno noche de hoy.
+          </span>
+</div>
+</div>
+<!-- Action Buttons (Tactile Neo-brutalist) -->
+<div class="flex flex-wrap items-center justify-end gap-space-sm pt-space-xs">
+<button class="min-h-12 px-space-md py-2.5 bg-surface-container text-status-danger-text font-label-md text-label-md rounded-lg shadow-[3px_3px_0px_#1C1917] hover:bg-status-danger-bg transition-all flex items-center gap-1.5" onclick="rejectOrder('carne')">
+<span class="material-symbols-outlined text-[18px]">close</span>
+          Rechazar Sugerencia
+        </button>
+<button class="min-h-12 px-space-md py-2.5 bg-surface-card text-text-primary font-label-md text-label-md rounded-lg shadow-[3px_3px_0px_#1C1917] hover:bg-surface-container-high transition-all flex items-center gap-1.5" onclick="editOrder('Carne de Res', '4.0 kg', 'Distribuidora El Chaqueño')">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+          Editar Cantidad / Proveedor
+        </button>
+<button class="min-h-12 px-space-lg py-2.5 bg-primary-container text-on-primary font-label-md text-label-md rounded-lg shadow-[4px_4px_0px_#1C1917] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#1C1917] active:translate-x-[4px] active:translate-y-[4px] active:shadow-[0px_0px_0px_#1C1917] transition-all flex items-center gap-2" id="btn-approve-carne" onclick="approveSingle('carne', 'Carne de Res')">
+<span class="material-symbols-outlined text-[20px]">check</span>
+          ✓ Aprobar Compra IA
+        </button>
+</div>
+</article>
+<!-- TARJETA 2: NARANJA FRESCA CRIOLLA (Jugos de la Barra) -->
+<article class="bg-surface-card rounded-xl p-space-md lg:p-space-lg shadow-[4px_4px_0px_#1C1917] flex flex-col space-y-space-md transition-all" id="card-naranja">
+<!-- Top Meta Row -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm pb-space-sm border-b border-surface-container-high">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-12 bg-secondary-container/20 rounded-xl flex items-center justify-center text-secondary shadow-[2px_2px_0px_#1C1917] shrink-0">
+<span class="material-symbols-outlined text-[28px]">local_cafe</span>
+</div>
+<div>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-headline-sm text-headline-sm uppercase text-text-primary">Naranja Fresca Criolla</span>
+<span class="font-label-sm text-label-sm text-text-secondary bg-surface-container px-2 py-0.5 rounded">Barra &amp; Bebidas</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-secondary">SKU: INS-NJ-014 • Vida útil óptima en barra: 48 horas</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm self-start md:self-auto">
+<span class="px-3 py-1 bg-status-warning-bg text-status-warning-text font-label-sm text-label-sm rounded-full shadow-[1.5px_1.5px_0px_#1C1917] uppercase flex items-center gap-1.5 font-bold" id="badge-naranja">
+<span class="w-2 h-2 rounded-full bg-status-warning-border animate-ping"></span>
+            Pendiente de Revisión
+          </span>
+</div>
+</div>
+<!-- Critical Alert Pill -->
+<div class="p-space-sm bg-status-danger-bg rounded-lg flex items-center gap-space-sm shadow-[2px_2px_0px_#1C1917]">
+<span class="material-symbols-outlined text-status-danger-text text-[24px]">warning</span>
+<div class="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+<span class="font-label-md text-label-md text-status-danger-text font-bold">
+            Stock crítico actual: 500 g (~4 vasos restantes en canasta de barra)
+          </span>
+<span class="font-body-sm text-body-sm text-status-danger-text font-medium">
+            Demanda activa: Jugo natural en 68% de las comandas de almuerzo
+          </span>
+</div>
+</div>
+<!-- Comparative Side-by-Side: Traditional vs IA -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-md">
+<!-- Left: Regla Tradicional -->
+<div class="p-space-md bg-surface-container-low rounded-xl flex flex-col justify-between shadow-[2px_2px_0px_#1C1917] opacity-90">
+<div class="flex flex-col space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase text-text-secondary font-bold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">inventory_2</span>
+                Regla Tradicional (Bulto Cerrado)
+              </span>
+<span class="text-body-sm text-text-secondary font-medium">Compras por volumen fijo</span>
+</div>
+<div class="mt-2 space-y-2">
+<div class="flex justify-between items-baseline py-1 border-b border-surface-container">
+<span class="font-body-md text-body-md text-text-secondary">Modalidad:</span>
+<span class="font-label-md text-label-md text-text-primary text-right">Compra en bulto tradicional</span>
+</div>
+<div class="flex justify-between items-baseline py-1 border-b border-surface-container">
+<span class="font-body-md text-body-md text-text-secondary">Volumen ordenado:</span>
+<span class="font-label-lg text-label-lg text-text-primary">100 unidades</span>
+</div>
+<div class="flex justify-between items-baseline py-1 border-b border-surface-container">
+<span class="font-body-md text-body-md text-text-secondary">Punto de compra:</span>
+<span class="font-label-md text-label-md text-text-primary">Mercado La Cancha (Pabellón)</span>
+</div>
+<div class="flex justify-between items-baseline py-1 border-b border-surface-container">
+<span class="font-body-md text-body-md text-status-danger-text">Merma térmica estimada:</span>
+<span class="font-label-sm text-label-sm text-status-danger-text font-bold bg-status-danger-bg px-1.5 py-0.5 rounded">
+                  25% merma por calor en cocina
+                </span>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-surface-container flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase">Costo Inmovilizado:</span>
+<span class="font-headline-sm text-headline-sm text-text-primary">32.00 Bs</span>
+</div>
+</div>
+<!-- Right: Recomendación IA Optimización -->
+<div class="p-space-md bg-ai-surface rounded-xl flex flex-col justify-between shadow-[3px_3px_0px_#1C1917] relative">
+<div class="absolute -top-3 right-4 bg-tertiary text-on-tertiary font-label-sm text-[11px] px-2.5 py-0.5 rounded-full uppercase shadow-[1.5px_1.5px_0px_#1C1917] font-bold">
+            Frescura Continua
+          </div>
+<div class="flex flex-col space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase text-tertiary font-bold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">psychology</span>
+                Recomendación IA Fraccionada
+              </span>
+<span class="font-label-sm text-label-sm text-tertiary bg-tertiary-fixed px-2 py-0.5 rounded">
+                0% Desperdicio
+              </span>
+</div>
+<div class="mt-2 space-y-2">
+<div class="flex justify-between items-baseline py-1 border-b border-tertiary-fixed">
+<span class="font-body-md text-body-md text-text-secondary">Volumen fraccionado:</span>
+<div class="text-right">
+<span class="font-headline-sm text-headline-sm text-primary">60 unidades</span>
+<span class="font-body-sm text-body-sm text-text-secondary block">(cubre tarde + noche exactamente)</span>
+</div>
+</div>
+<div class="flex justify-between items-baseline py-1 border-b border-tertiary-fixed">
+<span class="font-body-md text-body-md text-text-secondary">Proveedor directo:</span>
+<span class="font-label-md text-label-md text-text-primary text-right font-bold">
+                  Doña Rosa G. (Caseta #42 La Cancha)
+                </span>
+</div>
+<div class="flex justify-between items-baseline py-1 border-b border-tertiary-fixed">
+<span class="font-body-md text-body-md text-text-secondary">Horario de entrega:</span>
+<span class="font-label-md text-label-md text-status-success-text text-right font-bold">
+                  15:00 hrs hoy (a 12 min de distancia)
+                </span>
+</div>
+<div class="flex justify-between items-center py-1">
+<span class="font-body-md text-body-md text-text-secondary">Merma prevista:</span>
+<span class="font-label-sm text-label-sm text-status-success-text bg-status-success-bg px-2 py-0.5 rounded font-bold">
+                  0% Merma calculada
+                </span>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-tertiary-fixed flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-text-secondary uppercase block">Costo Óptimo:</span>
+<span class="font-headline-md text-headline-md text-tertiary">19.20 Bs</span>
+</div>
+<div class="bg-status-success-bg px-3 py-1.5 rounded-lg text-right shadow-[1.5px_1.5px_0px_#1C1917]">
+<span class="font-label-sm text-[11px] text-status-success-text uppercase block font-bold">Ahorro y Calidad</span>
+<span class="font-label-lg text-label-lg text-status-success-text font-bold">-12.80 Bs (-40%)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Reasoning Section: ¿Por qué esta recomendación? -->
+<div class="p-space-md bg-surface-container-low rounded-xl flex flex-col space-y-space-sm">
+<div class="flex items-center gap-space-xs text-text-primary">
+<span class="material-symbols-outlined text-tertiary text-[20px]">lightbulb</span>
+<h2 class="font-label-md text-label-md uppercase tracking-wide">¿Por qué esta recomendación?</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm">
+<!-- Factor 1 -->
+<div class="bg-surface-card p-3 rounded-lg shadow-[1.5px_1.5px_0px_#1C1917] flex flex-col">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase">Alta Rotación Mediodía</span>
+<span class="font-body-md text-body-md text-text-primary mt-1 font-medium">
+              18 vasos despachados hoy durante el turno pico con alta preferencia de jugo fresco.
+            </span>
+</div>
+<!-- Factor 2 -->
+<div class="bg-surface-card p-3 rounded-lg shadow-[1.5px_1.5px_0px_#1C1917] flex flex-col">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase">Degradación de Calidad</span>
+<span class="font-body-md text-body-md text-text-primary mt-1 font-medium">
+              Vida útil máxima de 48h para zumo de óptimo sabor en clima templado cochabambino.
+            </span>
+</div>
+<!-- Factor 3 -->
+<div class="bg-surface-card p-3 rounded-lg shadow-[1.5px_1.5px_0px_#1C1917] flex flex-col">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase">Cercanía Logística</span>
+<span class="font-body-md text-body-md text-text-primary mt-1 font-medium">
+              Proveedor a solo 12 minutos a pie de la Silpanchería, sin costo de flete.
+            </span>
+</div>
+</div>
+<!-- Green Benefit Callout -->
+<div class="p-space-sm bg-status-success-bg rounded-lg flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-status-success-text text-[22px]">verified</span>
+<span class="font-label-md text-label-md text-status-success-text">
+            Beneficio directo: 20% menos de gasto global de barra y máxima frescura garantizada para el turno de la noche.
+          </span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-wrap items-center justify-end gap-space-sm pt-space-xs">
+<button class="min-h-12 px-space-md py-2.5 bg-surface-container text-status-danger-text font-label-md text-label-md rounded-lg shadow-[3px_3px_0px_#1C1917] hover:bg-status-danger-bg transition-all flex items-center gap-1.5" onclick="rejectOrder('naranja')">
+<span class="material-symbols-outlined text-[18px]">close</span>
+          Rechazar Sugerencia
+        </button>
+<button class="min-h-12 px-space-md py-2.5 bg-surface-card text-text-primary font-label-md text-label-md rounded-lg shadow-[3px_3px_0px_#1C1917] hover:bg-surface-container-high transition-all flex items-center gap-1.5" onclick="editOrder('Naranja Criolla', '60 u', 'Doña Rosa G. (Caseta #42)')">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+          Editar Cantidad / Caseta
+        </button>
+<button class="min-h-12 px-space-lg py-2.5 bg-primary-container text-on-primary font-label-md text-label-md rounded-lg shadow-[4px_4px_0px_#1C1917] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#1C1917] active:translate-x-[4px] active:translate-y-[4px] active:shadow-[0px_0px_0px_#1C1917] transition-all flex items-center gap-2" id="btn-approve-naranja" onclick="approveSingle('naranja', 'Naranja Fresca')">
+<span class="material-symbols-outlined text-[20px]">check</span>
+          ✓ Aprobar Compra IA
+        </button>
+</div>
+</article>
+<!-- TARJETA 3 ADICIONAL: Insumo Preventivo Aprobado Automáticamente -->
+<article class="bg-surface-card rounded-xl p-space-md shadow-[4px_4px_0px_#1C1917] flex flex-col space-y-space-sm opacity-95">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 bg-status-success-bg rounded-lg flex items-center justify-center text-status-success-text shadow-[1.5px_1.5px_0px_#1C1917] shrink-0">
+<span class="material-symbols-outlined text-[22px]">check_circle</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm uppercase text-text-primary">Papa Imilla Seleccionada</span>
+<span class="font-label-sm text-label-sm bg-surface-container px-2 py-0.5 rounded text-text-secondary">Base Silpancho</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-secondary">SKU: INS-PP-001 • Orden de abastecimiento preventivo #ORD-8821</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm self-start md:self-auto">
+<span class="px-3 py-1 bg-status-success-bg text-status-success-text font-label-sm text-label-sm rounded-full shadow-[1.5px_1.5px_0px_#1C1917] uppercase flex items-center gap-1.5 font-bold">
+<span class="material-symbols-outlined text-[16px]">task_alt</span>
+            Aprobada Automáticamente
+          </span>
+</div>
+</div>
+<div class="p-space-sm bg-surface-container-low rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-text-secondary text-[20px]">local_shipping</span>
+<span class="font-body-md text-body-md text-text-primary">
+<strong>1 @ (Arroba) seleccionada</strong> • Proveedor: Don Walter (Colomi) • Entrega programada: <strong>Mañana 07:30 AM</strong>
+</span>
+</div>
+<div class="flex items-center gap-space-md">
+<span class="font-label-md text-label-md text-text-primary">Total: 45.00 Bs</span>
+<span class="text-body-sm text-status-success-text font-bold bg-status-success-bg px-2 py-0.5 rounded">Precio estable</span>
+</div>
+</div>
+</article>
+</div>
+<!-- PIE DE PÁGINA INSTITUCIONAL TACTIL NEO-BRUTALISTA -->
+<footer class="mt-space-lg p-space-md lg:p-space-lg bg-surface-card rounded-xl shadow-[4px_4px_0px_#1C1917] flex flex-col md:flex-row items-center justify-between gap-space-md">
+<div class="flex items-start gap-space-sm">
+<div class="w-12 h-12 bg-ai-surface rounded-xl flex items-center justify-center text-tertiary shadow-[2px_2px_0px_#1C1917] shrink-0">
+<span class="material-symbols-outlined text-[28px]">psychology_alt</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md uppercase text-text-primary font-bold flex items-center gap-1.5">
+          Gobernanza y Control Humano
+        </span>
+<p class="font-body-md text-body-md text-text-secondary max-w-3xl mt-0.5">
+          "La IA sugiere, el administrador decide. Todas las órdenes aprobadas se sincronizan automáticamente con el Kárdex de Inventario y el módulo de Costos."
+        </p>
+</div>
+</div>
+<div class="shrink-0 w-full md:w-auto">
+<button class="w-full md:w-auto min-h-12 px-space-md py-2.5 bg-surface-container-high text-text-primary font-label-md text-label-md rounded-lg shadow-[3px_3px_0px_#1C1917] hover:bg-surface-container-highest transition-all flex items-center justify-center gap-2" onclick="showAccuracyReport()">
+<span class="material-symbols-outlined text-tertiary text-[20px]">analytics</span>
+        Ver Historial de Decisiones y Precisión IA (94.2%)
+      </button>
+</div>
+</footer>
+<!-- Modal Diálogo Táctil para Edición de Parámetros -->
+<div class="fixed inset-0 bg-border-dark/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4" id="edit-modal">
+<div class="bg-surface-card rounded-xl p-space-lg max-w-md w-full shadow-[6px_6px_0px_#1C1917] flex flex-col space-y-space-md">
+<div class="flex items-center justify-between border-b border-surface-container pb-2">
+<h3 class="font-headline-sm text-headline-sm uppercase text-text-primary" id="modal-title">Editar Sugerencia</h3>
+<button class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-text-primary hover:bg-surface-container-high" onclick="closeModal()">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="space-y-space-sm">
+<div>
+<label class="block font-label-sm text-label-sm uppercase text-text-secondary mb-1">Cantidad a Comprar</label>
+<input class="w-full px-3 py-2 bg-surface-canvas rounded-lg text-text-primary font-headline-sm shadow-[2px_2px_0px_#1C1917] focus:outline-none" id="modal-qty" type="text"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm uppercase text-text-secondary mb-1">Proveedor / Caseta</label>
+<input class="w-full px-3 py-2 bg-surface-canvas rounded-lg text-text-primary font-body-md shadow-[2px_2px_0px_#1C1917] focus:outline-none" id="modal-prov" type="text"/>
+</div>
+<div class="p-2 bg-ai-surface rounded text-tertiary font-body-sm text-body-sm flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">info</span>
+          Modificar estos valores recalculará el costo total en el Kárdex de almacén.
+        </div>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-2">
+<button class="px-4 py-2 bg-surface-container text-text-primary font-label-md text-label-md rounded-lg shadow-[2px_2px_0px_#1C1917]" onclick="closeModal()">
+          Cancelar
+        </button>
+<button class="px-4 py-2 bg-primary-container text-on-primary font-label-md text-label-md rounded-lg shadow-[3px_3px_0px_#1C1917] active:translate-x-1 active:translate-y-1" onclick="saveModalEdit()">
+          Guardar y Aprobar
+        </button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  let currentEditingItem = '';
+
+  function approveSingle(item, label) {
+    const card = document.getElementById('card-' + item);
+    const badge = document.getElementById('badge-' + item);
+    const btn = document.getElementById('btn-approve-' + item);
+
+    if (card && badge && btn) {
+      badge.className = "px-3 py-1 bg-status-success-bg text-status-success-text font-label-sm text-label-sm rounded-full shadow-[1.5px_1.5px_0px_#1C1917] uppercase flex items-center gap-1.5 font-bold";
+      badge.innerHTML = '<span class="material-symbols-outlined text-[16px]">task_alt</span> Aprobada • Sincronizada';
+
+      btn.className = "min-h-12 px-space-lg py-2.5 bg-status-success-bg text-status-success-text font-label-md text-label-md rounded-lg shadow-[2px_2px_0px_#1C1917] transition-all flex items-center gap-2 cursor-default";
+      btn.innerHTML = '<span class="material-symbols-outlined text-[20px]">done</span> Orden Generada';
+      btn.disabled = true;
+    }
+  }
+
+  function approveAllSuggestions() {
+    approveSingle('carne', 'Carne de Res');
+    approveSingle('naranja', 'Naranja Criolla');
+
+    const btnAll = document.getElementById('btn-approve-all');
+    if (btnAll) {
+      btnAll.className = "w-full sm:w-auto min-h-12 px-space-md py-2.5 bg-status-success-bg text-status-success-text font-label-md text-label-md rounded-lg shadow-[2px_2px_0px_#1C1917] flex items-center justify-center gap-2";
+      btnAll.innerHTML = '<span class="material-symbols-outlined text-[20px]">done_all</span> Todas las Órdenes Aprobadas';
+    }
+  }
+
+  function rejectOrder(item) {
+    const card = document.getElementById('card-' + item);
+    if (card) {
+      card.style.opacity = '0.5';
+      const badge = document.getElementById('badge-' + item);
+      if (badge) {
+        badge.className = "px-3 py-1 bg-status-danger-bg text-status-danger-text font-label-sm text-label-sm rounded-full shadow-[1.5px_1.5px_0px_#1C1917] uppercase flex items-center gap-1.5 font-bold";
+        badge.innerHTML = '<span class="material-symbols-outlined text-[16px]">cancel</span> Rechazada';
+      }
+    }
+  }
+
+  function editOrder(itemLabel, defaultQty, defaultProv) {
+    currentEditingItem = itemLabel;
+    const modal = document.getElementById('edit-modal');
+    const title = document.getElementById('modal-title');
+    const inputQty = document.getElementById('modal-qty');
+    const inputProv = document.getElementById('modal-prov');
+
+    if (modal && title && inputQty && inputProv) {
+      title.innerText = 'Editar: ' + itemLabel;
+      inputQty.value = defaultQty;
+      inputProv.value = defaultProv;
+      modal.classList.remove('hidden');
+    }
+  }
+
+  function closeModal() {
+    const modal = document.getElementById('edit-modal');
+    if (modal) modal.classList.add('hidden');
+  }
+
+  function saveModalEdit() {
+    closeModal();
+    if (currentEditingItem.includes('Carne')) {
+      approveSingle('carne', 'Carne de Res');
+    } else {
+      approveSingle('naranja', 'Naranja Fresca');
+    }
+  }
+
+  function showAccuracyReport() {
+    alert("Precisión del Algoritmo El Valle en los últimos 30 días:\n\n• Desviación de consumo: ±3.8%\n• Merma evitada total: 142.50 Bs\n• Precisión en stock de seguridad: 94.2%");
+  }
+</script></main></div></body></html>

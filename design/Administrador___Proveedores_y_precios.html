@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"status-danger-bg":"#FEE2E2","secondary-fixed":"#ffddb8","tertiary":"#463ccd","primary-container":"#c2410c","surface":"#fff8f5","status-success-border":"#15803D","surface-container-high":"#eee7e3","surface-container":"#f4ece8","surface-container-lowest":"#ffffff","secondary-container":"#fea619","secondary-fixed-dim":"#ffb95f","surface-canvas":"#FAF9F6","on-primary-fixed-variant":"#832600","surface-container-low":"#faf2ee","status-danger-border":"#DC2626","outline-variant":"#e1bfb5","on-tertiary-container":"#f2eeff","status-warning-bg":"#FEF3C7","on-secondary":"#ffffff","status-danger-text":"#DC2626","on-tertiary-fixed-variant":"#372abf","inverse-on-surface":"#f7efeb","error":"#ba1a1a","surface-tint":"#ac3400","on-secondary-container":"#684000","on-error":"#ffffff","surface-variant":"#e9e1dd","on-background":"#1e1b19","tag-dinein-bg":"#DBEAFE","on-secondary-fixed-variant":"#653e00","text-primary":"#1C1917","tertiary-fixed":"#e3dfff","tertiary-container":"#6058e7","secondary":"#855300","surface-bright":"#fff8f5","tag-takeaway-bg":"#FFEDD5","surface-dim":"#e0d8d5","status-warning-border":"#B45309","surface-card":"#FFFFFF","on-error-container":"#93000a","status-success-text":"#15803D","on-primary-container":"#ffece7","outline":"#8d7168","tertiary-fixed-dim":"#c3c0ff","on-tertiary":"#ffffff","on-primary-fixed":"#390c00","ai-surface":"#EEF2FF","text-secondary":"#57534E","inverse-surface":"#33302d","background":"#fff8f5","inverse-primary":"#ffb59d","border-dark":"#1C1917","tag-dinein-text":"#1E3A8A","status-warning-text":"#B45309","primary-fixed-dim":"#ffb59d","on-tertiary-fixed":"#100069","tag-takeaway-text":"#7C2D12","primary":"#9b2f00","on-surface":"#1e1b19","on-surface-variant":"#59413a","primary-fixed":"#ffdbd0","error-container":"#ffdad6","on-secondary-fixed":"#2a1700","on-primary":"#ffffff","status-success-bg":"#DCFCE7","surface-container-highest":"#e9e1dd"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-sm":"0.5rem","space-xs":"0.25rem","gutter":"1rem","margin-lg":"2rem","margin-md":"1.5rem","space-lg":"1.5rem","margin":"1rem","space-md":"1rem","space-xl":"2rem","gutter-lg":"1.5rem"},"fontFamily":{"headline-xl":["Plus Jakarta Sans"],"body-sm":["Inter"],"body-lg":["Inter"],"metric-num":["Inter"],"headline-md":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"body-md":["Inter"],"label-md":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"]},"fontSize":{"headline-xl":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"800"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"metric-num":["20px",{"lineHeight":"24px","fontWeight":"700"}],"headline-md":["22px",{"lineHeight":"28px","fontWeight":"700"}],"headline-lg":["28px",{"lineHeight":"36px","letterSpacing":"-0.015em","fontWeight":"800"}],"headline-sm":["18px",{"lineHeight":"24px","fontWeight":"700"}],"label-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"label-md":["14px",{"lineHeight":"18px","fontWeight":"700"}],"label-lg":["16px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"700"}]}}}};</script></head><body class="bg-surface-canvas font-body-md text-text-primary min-h-screen"><header class="fixed top-0 left-0 right-0 h-16 z-50 bg-surface-card border-b-2 border-border-dark flex items-center justify-between px-4 select-none"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 bg-primary border-2 border-border-dark rounded-xl flex items-center justify-center shadow-[2px_2px_0px_#1C1917]"><span class="material-symbols-outlined text-on-primary text-[22px]">skillet</span></div><div class="flex flex-col"><div class="flex items-center gap-space-xs"><span class="font-headline-sm text-headline-sm uppercase text-text-primary tracking-tight">El Valle</span><span class="bg-secondary-fixed border border-border-dark text-on-secondary-fixed font-label-sm text-[10px] px-1.5 py-0.5 rounded-lg uppercase tracking-wide">CBBA 2026</span></div><span class="font-label-sm text-[10px] text-text-secondary leading-none uppercase">Hackathon Edition • Silpanchería</span></div></div><nav class="flex items-center gap-space-xs bg-surface-container-high p-1 rounded-xl border-2 border-border-dark" data-active-classes="bg-primary-container text-on-primary font-headline-sm border-2 border-border-dark shadow-[2px_2px_0px_#1C1917]"><a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-text-secondary hover:text-text-primary transition-all" data-path="mesero-caja" href="#">Mesero / Caja</a><a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-text-secondary hover:text-text-primary transition-all" data-path="cocina-barra" href="#">Cocina / Barra</a><a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-text-secondary hover:text-text-primary transition-all" data-path="administrador" href="#">Administrador</a></nav></div><div class="flex items-center gap-space-md"><div class="hidden md:flex items-center gap-space-xs px-space-sm py-1 bg-surface-container-lowest border-2 border-border-dark rounded-xl shadow-[2px_2px_0px_#1C1917]"><span class="material-symbols-outlined text-primary text-[18px]">local_fire_department</span><span class="font-label-sm text-label-sm uppercase text-text-secondary">Hora Pico:</span><span class="font-metric-num text-metric-num text-primary">13:42</span></div><div class="flex items-center gap-space-xs bg-surface-container-lowest border-2 border-border-dark rounded-xl px-2.5 py-1 shadow-[2px_2px_0px_#1C1917]"><div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-status-success-border animate-pulse"></span><span class="font-label-sm text-label-sm text-status-success-text">En línea</span></div><span class="text-border-dark font-bold text-xs">|</span><div class="flex items-center gap-1 text-tertiary font-label-sm text-label-sm"><span class="material-symbols-outlined text-[16px]">sync</span><span class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-1 rounded-DEFAULT font-bold text-[11px]">3 pend.</span></div></div><div class="flex items-center pl-space-xs border-l-2 border-border-dark"><div class="w-9 h-9 rounded-full bg-primary border-2 border-border-dark flex items-center justify-center shadow-[2px_2px_0px_#1C1917] cursor-pointer active:translate-x-0.5 active:translate-y-0.5"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><aside class="fixed left-0 top-16 bottom-0 w-64 bg-surface-card border-r-2 border-border-dark z-40 flex flex-col justify-between p-space-md"><div class="flex flex-col gap-space-md"><div class="px-2 py-1 bg-surface-container-low border border-border-dark rounded-lg flex items-center justify-between"><span class="font-label-sm text-label-sm uppercase text-text-secondary">Estación Actual</span><span class="font-label-sm text-label-sm font-bold text-primary">KDS Principal</span></div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary shadow-[3px_3px_0px_#1C1917]"><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl border-2 border-border-dark font-label-md text-label-md text-text-secondary hover:bg-surface-container-high hover:text-text-primary transition-all" data-path="cocina-barra" href="#"><span class="material-symbols-outlined text-[20px]">skillet</span>Cocina / KDS</a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl border-2 border-border-dark font-label-md text-label-md text-text-secondary hover:bg-surface-container-high hover:text-text-primary transition-all" data-path="barra-bebidas" href="#"><span class="material-symbols-outlined text-[20px]">local_bar</span>Barra &amp; Bebidas</a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl border-2 border-border-dark font-label-md text-label-md text-text-secondary hover:bg-surface-container-high hover:text-text-primary transition-all" data-path="cola-pedidos" href="#"><span class="material-symbols-outlined text-[20px]">format_list_numbered</span>Cola de Pedidos</a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl border-2 border-border-dark font-label-md text-label-md text-text-secondary hover:bg-surface-container-high hover:text-text-primary transition-all" data-path="historial-despachos" href="#"><span class="material-symbols-outlined text-[20px]">fact_check</span>Despachados</a></nav></div><div class="flex flex-col gap-space-sm"><div class="p-space-sm bg-surface-container-low border-2 border-border-dark rounded-xl flex items-center gap-space-sm shadow-[2px_2px_0px_#1C1917]"><span class="material-symbols-outlined text-secondary text-[22px]">timer</span><div class="flex flex-col"><span class="font-label-sm text-[10px] text-text-secondary uppercase">T. Promedio Hoy</span><span class="font-metric-num text-label-lg text-text-primary">11m 40s</span></div></div><div class="p-space-sm bg-ai-surface border-2 border-border-dark rounded-xl shadow-[2px_2px_0px_#1C1917] flex items-center justify-between"><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-tertiary text-[18px]">auto_awesome</span><span class="font-label-sm text-label-sm text-tertiary">IA El Valle</span></div><span class="font-label-sm text-[10px] bg-tertiary-fixed text-on-tertiary-fixed-variant px-1 rounded-DEFAULT font-bold">Óptimo</span></div></div></aside><div class="pl-64"><main class="relative pt-16 bg-surface-canvas min-h-screen"><div class="flex flex-col w-full">
+<!-- Sincronización de Contexto Administrativo en Shell -->
+<script>
+    (function alignAdminContext() {
+      // Ajustar Tabs Superiores
+      const topLinks = document.querySelectorAll('header nav a');
+      topLinks.forEach(link => {
+        link.classList.remove('bg-primary-container', 'text-on-primary', 'shadow-[2px_2px_0px_#1C1917]');
+        link.classList.add('text-text-secondary');
+        if (link.getAttribute('data-path') === 'administrador') {
+          link.classList.remove('text-text-secondary');
+          link.classList.add('bg-primary-container', 'text-on-primary', 'shadow-[2px_2px_0px_#1C1917]');
+        }
+      });
+
+      // Transformar navegación lateral a Administrador
+      const aside = document.querySelector('aside');
+      if (aside) {
+        const stationBadge = aside.querySelector('div.flex.items-center.justify-between span:last-child');
+        if (stationBadge) stationBadge.textContent = 'Gerencia & Costos';
+
+        const navContainer = aside.querySelector('nav');
+        if (navContainer) {
+          navContainer.innerHTML = `
+            <a href="#" class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl border-2 border-border-dark font-label-md text-label-md text-text-secondary hover:bg-surface-container-high transition-all">
+              <span class="material-symbols-outlined text-[20px]">dashboard</span>Panel principal
+            </a>
+            <a href="#" class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl border-2 border-border-dark font-label-md text-label-md text-text-secondary hover:bg-surface-container-high transition-all">
+              <span class="material-symbols-outlined text-[20px]">inventory_2</span>Inventario
+            </a>
+            <a href="#" class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl border-2 border-border-dark font-label-md text-label-md text-text-secondary hover:bg-surface-container-high transition-all">
+              <span class="material-symbols-outlined text-[20px]">calculate</span>Costos y ganancias
+            </a>
+            <a href="#" class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl border-2 border-border-dark font-label-md text-label-md bg-primary-container text-on-primary shadow-[3px_3px_0px_#1C1917]">
+              <span class="material-symbols-outlined text-[20px]">storefront</span>Proveedores y precios
+            </a>
+            <a href="#" class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl border-2 border-border-dark font-label-md text-label-md text-text-secondary hover:bg-surface-container-high transition-all">
+              <span class="material-symbols-outlined text-[20px]">psychology</span>Compras intel. (IA)
+            </a>
+            <a href="#" class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl border-2 border-border-dark font-label-md text-label-md text-text-secondary hover:bg-surface-container-high transition-all">
+              <span class="material-symbols-outlined text-[20px]">receipt_long</span>Ventas
+            </a>
+          `;
+        }
+
+        // Modificar widgets inferiores del sidebar
+        const lowerSection = aside.querySelector('.flex.flex-col.gap-space-sm');
+        if (lowerSection) {
+          lowerSection.innerHTML = `
+            <div class="p-space-sm bg-surface-container-low border-2 border-border-dark rounded-xl flex items-center gap-space-sm shadow-[2px_2px_0px_#1C1917]">
+              <span class="w-3 h-3 rounded-full bg-status-success-border animate-pulse"></span>
+              <div class="flex flex-col">
+                <span class="font-label-sm text-[10px] text-text-secondary uppercase leading-tight">Estado Sincro</span>
+                <span class="font-label-md text-label-md text-text-primary">Modo local activo</span>
+              </div>
+            </div>
+            <div class="p-space-sm bg-ai-surface border-2 border-border-dark rounded-xl shadow-[2px_2px_0px_#1C1917] flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-tertiary text-[18px]">psychology_alt</span>
+                <span class="font-label-sm text-label-sm text-tertiary">Copiloto IA</span>
+              </div>
+              <span class="font-label-sm text-[10px] bg-tertiary text-on-tertiary px-1.5 py-0.5 rounded-DEFAULT font-bold">Activo</span>
+            </div>
+          `;
+        }
+      }
+    })();
+  </script>
+<!-- Contenedor Maestro Administrador -->
+<div class="p-space-lg flex flex-col gap-space-lg">
+<!-- ENCABEZADO DE SECCIÓN -->
+<section class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md bg-surface-card p-space-md rounded-xl border-2 border-border-dark shadow-[4px_4px_0px_#1C1917]">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="px-2 py-0.5 bg-primary-fixed border border-border-dark text-on-primary-fixed font-label-sm text-label-sm uppercase tracking-wider rounded-lg">Cochabamba • Abastecimiento</span>
+<span class="px-2 py-0.5 bg-status-warning-bg border border-status-warning-border text-status-warning-text font-label-sm text-label-sm rounded-lg flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>Inflación Carnes +16.7%
+          </span>
+</div>
+<h1 class="font-headline-lg text-headline-lg uppercase text-text-primary tracking-tight">GESTIÓN DE PROVEEDORES Y REGISTRO DE PRECIOS</h1>
+<p class="font-body-md text-text-secondary">Control de cotizaciones, historial de variaciones e impacto inflacionario en insumos de Cochabamba.</p>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm">
+<button class="min-h-12 px-space-md bg-surface-card hover:bg-surface-container-low text-text-primary border-2 border-border-dark rounded-xl font-label-md text-label-md shadow-[4px_4px_0px_#1C1917] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[2px_2px_0px_#1C1917] transition-all flex items-center gap-space-xs" id="btnExport">
+<span class="material-symbols-outlined text-[20px]">download</span>
+<span>Exportar Histórico</span>
+</button>
+<button class="min-h-12 px-space-lg bg-primary-container hover:bg-primary text-on-primary border-2 border-border-dark rounded-xl font-label-md text-label-md shadow-[4px_4px_0px_#1C1917] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[2px_2px_0px_#1C1917] transition-all flex items-center gap-space-xs" id="btnNewSupplier">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>+ Registrar Nuevo Proveedor</span>
+</button>
+</div>
+</section>
+<!-- CUERPO PRINCIPAL: 2 COLUMNAS (60% Tarjetas de Proveedores / 40% Panel de Actualización e Histórico) -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg items-start">
+<!-- COLUMNA IZQUIERDA: LISTADO DE PROVEEDORES (7 COLS) -->
+<section class="xl:col-span-7 flex flex-col gap-space-md">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[22px]">inventory</span>
+<span class="font-headline-sm text-headline-sm uppercase text-text-primary">Proveedores Registrados (3 Activos)</span>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-container-high border border-border-dark px-2 py-0.5 rounded-lg text-text-secondary">Mercado Central &amp; Cancha</span>
+</div>
+<!-- TARJETA 1: CARNES DEL VALLE (SELECCIONADA / ALZA DE PRECIO) -->
+<article class="relative bg-surface-card border-2 border-primary-container rounded-xl shadow-[4px_4px_0px_#1C1917] p-space-md flex flex-col gap-space-md transition-all">
+<div class="absolute -top-3 right-4 px-2 py-0.5 bg-status-danger-bg border-2 border-status-danger-border text-status-danger-text rounded-lg font-label-sm text-label-sm flex items-center gap-1 shadow-[2px_2px_0px_#1C1917]">
+<span class="material-symbols-outlined text-[15px]">priority_high</span>Revisión Urgente • Alza +16.7%
+          </div>
+<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-space-sm pt-1">
+<div class="flex items-start gap-space-sm">
+<div class="w-12 h-12 bg-primary-fixed border-2 border-border-dark rounded-xl flex items-center justify-center shadow-[2px_2px_0px_#1C1917]">
+<span class="material-symbols-outlined text-primary text-[26px]">restaurant</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Carnes del Valle</h2>
+<span class="px-2 py-0.5 bg-status-success-bg border border-status-success-border text-status-success-text font-label-sm text-label-sm rounded-lg">Habitual</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-secondary">Carnes &amp; Proteínas • Mercado Central / Matadero CBBA</span>
+<span class="font-label-sm text-label-sm text-text-primary mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">call</span>Cel. 71234567 • Caseta #18
+                </span>
+</div>
+</div>
+<div class="flex sm:flex-col items-end gap-space-xs">
+<span class="font-label-sm text-[11px] uppercase text-text-secondary">Evaluación Fiabilidad</span>
+<span class="font-metric-num text-metric-num text-primary bg-primary-fixed px-2 py-0.5 rounded-lg border border-border-dark">9.8 / 10</span>
+</div>
+</div>
+<!-- Tabla de insumos del Proveedor 1 -->
+<div class="border-2 border-border-dark rounded-xl overflow-hidden bg-surface-canvas">
+<div class="bg-surface-container-high px-space-sm py-1.5 border-b-2 border-border-dark grid grid-cols-12 text-text-secondary font-label-sm text-[11px] uppercase">
+<span class="col-span-6">Insumo Base</span>
+<span class="col-span-3 text-right">Precio Actual</span>
+<span class="col-span-3 text-right">Variación</span>
+</div>
+<div class="p-space-sm bg-status-danger-bg/40 border-b border-border-dark grid grid-cols-12 items-center">
+<div class="col-span-6 flex flex-col">
+<span class="font-label-md text-label-md text-text-primary">Carne de res (Pulpa para Silpancho)</span>
+<span class="font-body-sm text-[11px] text-text-secondary">Uso directo: Silpancho Clásico y Especial</span>
+</div>
+<div class="col-span-3 text-right">
+<span class="font-metric-num text-metric-num text-status-danger-text">56.00 Bs</span>
+<span class="font-body-sm text-[11px] text-text-secondary block">/ kg</span>
+</div>
+<div class="col-span-3 text-right">
+<span class="inline-flex items-center px-1.5 py-0.5 bg-status-danger-bg border border-status-danger-border text-status-danger-text rounded font-label-sm text-label-sm font-bold">
+                  +16.7% <span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+</span>
+<span class="font-body-sm text-[10px] text-text-secondary block line-through">48.00 Bs</span>
+</div>
+</div>
+<div class="p-space-sm grid grid-cols-12 items-center bg-surface-card">
+<div class="col-span-6 flex flex-col">
+<span class="font-label-md text-label-md text-text-primary">Lomo para Pique Macho</span>
+<span class="font-body-sm text-[11px] text-text-secondary">Corte magro especial</span>
+</div>
+<div class="col-span-3 text-right">
+<span class="font-metric-num text-metric-num text-text-primary">58.00 Bs</span>
+<span class="font-body-sm text-[11px] text-text-secondary block">/ kg</span>
+</div>
+<div class="col-span-3 text-right">
+<span class="inline-flex items-center px-1.5 py-0.5 bg-surface-container-high border border-border-dark text-text-secondary rounded font-label-sm text-label-sm">
+                  Estable • 0%
+                </span>
+</div>
+</div>
+</div>
+<!-- Botones de acción del Proveedor 1 -->
+<div class="flex items-center justify-between pt-1">
+<span class="font-body-sm text-body-sm text-text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">update</span>Actualizado hace 2 horas
+            </span>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-md py-2 bg-surface-card hover:bg-surface-container-high text-text-primary border-2 border-border-dark rounded-xl font-label-md text-label-md shadow-[2px_2px_0px_#1C1917] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all">
+                Ver Ficha
+              </button>
+<button class="px-space-md py-2 bg-primary-container text-on-primary hover:bg-primary border-2 border-border-dark rounded-xl font-label-md text-label-md shadow-[2px_2px_0px_#1C1917] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all flex items-center gap-1" onclick="document.getElementById('modalPriceUpdate').scrollIntoView({behavior: 'smooth'})">
+<span class="material-symbols-outlined text-[18px]">edit_square</span>Actualizar Precios
+              </button>
+</div>
+</div>
+</article>
+<!-- TARJETA 2: FRUTAS Y VERDURAS LA CANCHA -->
+<article class="bg-surface-card border-2 border-border-dark rounded-xl shadow-[4px_4px_0px_#1C1917] p-space-md flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<div class="w-12 h-12 bg-secondary-fixed border-2 border-border-dark rounded-xl flex items-center justify-center shadow-[2px_2px_0px_#1C1917]">
+<span class="material-symbols-outlined text-secondary text-[26px]">eco</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Frutas y Verduras La Cancha</h2>
+<span class="px-2 py-0.5 bg-status-success-bg border border-status-success-border text-status-success-text font-label-sm text-label-sm rounded-lg">Frecuente</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-secondary">Frescos &amp; Hortalizas • Mercado La Cancha - Caseta #42</span>
+<span class="font-label-sm text-label-sm text-text-primary mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">person</span>Doña Rosa G. • Cel. 72345678
+                </span>
+</div>
+</div>
+<div class="flex sm:flex-col items-end gap-space-xs">
+<span class="font-label-sm text-[11px] uppercase text-text-secondary">Puntualidad</span>
+<span class="font-metric-num text-metric-num text-text-primary bg-surface-container-high px-2 py-0.5 rounded-lg border border-border-dark">9.4 / 10</span>
+</div>
+</div>
+<!-- Grid de Insumos -->
+<div class="border-2 border-border-dark rounded-xl overflow-hidden bg-surface-canvas">
+<div class="bg-surface-container-high px-space-sm py-1.5 border-b-2 border-border-dark grid grid-cols-12 text-text-secondary font-label-sm text-[11px] uppercase">
+<span class="col-span-7">Insumo de Temporada</span>
+<span class="col-span-5 text-right">Cotización Registrada</span>
+</div>
+<div class="divide-y divide-border-dark">
+<div class="px-space-sm py-1.5 grid grid-cols-12 items-center bg-surface-card">
+<span class="col-span-7 font-label-md text-label-md text-text-primary">Naranja Criolla fresca</span>
+<span class="col-span-5 text-right font-metric-num text-label-md text-text-primary">32.00 Bs <span class="font-body-sm text-[11px] text-text-secondary">/ 100 u.</span></span>
+</div>
+<div class="px-space-sm py-1.5 grid grid-cols-12 items-center bg-surface-card">
+<span class="col-span-7 font-label-md text-label-md text-text-primary">Papa Imilla seleccionada</span>
+<span class="col-span-5 text-right font-metric-num text-label-md text-text-primary">6.50 Bs <span class="font-body-sm text-[11px] text-text-secondary">/ @ (25 lbs)</span></span>
+</div>
+<div class="px-space-sm py-1.5 grid grid-cols-12 items-center bg-surface-card">
+<span class="col-span-7 font-label-md text-label-md text-text-primary">Tomate perita cochabambino</span>
+<span class="col-span-5 text-right font-metric-num text-label-md text-text-primary">5.00 Bs <span class="font-body-sm text-[11px] text-text-secondary">/ kg</span></span>
+</div>
+<div class="px-space-sm py-1.5 grid grid-cols-12 items-center bg-surface-card">
+<span class="col-span-7 font-label-md text-label-md text-text-primary">Cebolla roja criolla</span>
+<span class="col-span-5 text-right font-metric-num text-label-md text-text-primary">4.50 Bs <span class="font-body-sm text-[11px] text-text-secondary">/ kg</span></span>
+</div>
+<div class="px-space-sm py-1.5 grid grid-cols-12 items-center bg-surface-card">
+<span class="col-span-7 font-label-md text-label-md text-text-primary">Locoto fresco (rojo y verde)</span>
+<span class="col-span-5 text-right font-metric-num text-label-md text-text-primary">7.00 Bs <span class="font-body-sm text-[11px] text-text-secondary">/ kg</span></span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-body-sm text-body-sm text-text-secondary">Cotizado: Ayer, 07:15 AM</span>
+<button class="px-space-md py-2 bg-surface-container-high hover:bg-surface-container-highest text-text-primary border-2 border-border-dark rounded-xl font-label-md text-label-md shadow-[2px_2px_0px_#1C1917] active:translate-x-0.5 active:translate-y-0.5 transition-all">
+              Actualizar Precios
+            </button>
+</div>
+</article>
+<!-- TARJETA 3: DISTRIBUIDORA ANDINA & MAYORISTAS -->
+<article class="bg-surface-card border-2 border-border-dark rounded-xl shadow-[4px_4px_0px_#1C1917] p-space-md flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<div class="w-12 h-12 bg-ai-surface border-2 border-border-dark rounded-xl flex items-center justify-center shadow-[2px_2px_0px_#1C1917]">
+<span class="material-symbols-outlined text-tertiary text-[26px]">local_shipping</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Distribuidora Andina &amp; Mayoristas</h2>
+<span class="px-2 py-0.5 bg-tag-dinein-bg text-tag-dinein-text border border-border-dark font-label-sm text-label-sm rounded-lg">Facturado</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-secondary">Abarrotes, Bebidas &amp; Desechables • Av. Barrientos</span>
+<span class="font-label-sm text-label-sm text-text-primary mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">store</span>Depto. Ventas • Cel. 70123456
+                </span>
+</div>
+</div>
+<div class="flex sm:flex-col items-end gap-space-xs">
+<span class="font-label-sm text-[11px] uppercase text-text-secondary">Crédito</span>
+<span class="font-label-md text-label-md text-status-success-text bg-status-success-bg px-2 py-0.5 rounded-lg border border-status-success-border">15 Días</span>
+</div>
+</div>
+<div class="border-2 border-border-dark rounded-xl overflow-hidden bg-surface-canvas">
+<div class="bg-surface-container-high px-space-sm py-1.5 border-b-2 border-border-dark grid grid-cols-12 text-text-secondary font-label-sm text-[11px] uppercase">
+<span class="col-span-7">Insumo Seco / Envase</span>
+<span class="col-span-5 text-right">Precio Unitario</span>
+</div>
+<div class="divide-y divide-border-dark">
+<div class="px-space-sm py-1.5 grid grid-cols-12 items-center bg-surface-card">
+<span class="col-span-7 font-label-md text-label-md text-text-primary">Arroz Grano de Oro</span>
+<span class="col-span-5 text-right font-metric-num text-label-md text-text-primary">9.50 Bs <span class="font-body-sm text-[11px] text-text-secondary">/ kg</span></span>
+</div>
+<div class="px-space-sm py-1.5 grid grid-cols-12 items-center bg-surface-card">
+<span class="col-span-7 font-label-md text-label-md text-text-primary">Aceite vegetal comestible</span>
+<span class="col-span-5 text-right font-metric-num text-label-md text-text-primary">12.00 Bs <span class="font-body-sm text-[11px] text-text-secondary">/ litro</span></span>
+</div>
+<div class="px-space-sm py-1.5 grid grid-cols-12 items-center bg-surface-card">
+<span class="col-span-7 font-label-md text-label-md text-text-primary">Azúcar blanca refinada</span>
+<span class="col-span-5 text-right font-metric-num text-label-md text-text-primary">5.20 Bs <span class="font-body-sm text-[11px] text-text-secondary">/ kg</span></span>
+</div>
+<div class="px-space-sm py-1.5 grid grid-cols-12 items-center bg-surface-card">
+<span class="col-span-7 font-label-md text-label-md text-text-primary">Soda personal 500ml surtida</span>
+<span class="col-span-5 text-right font-metric-num text-label-md text-text-primary">3.50 Bs <span class="font-body-sm text-[11px] text-text-secondary">/ unid</span></span>
+</div>
+<div class="px-space-sm py-1.5 grid grid-cols-12 items-center bg-surface-card">
+<span class="col-span-7 font-label-md text-label-md text-text-primary">Envases térmicos para llevar</span>
+<span class="col-span-5 text-right font-metric-num text-label-md text-text-primary">0.40 Bs <span class="font-body-sm text-[11px] text-text-secondary">/ unid</span></span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-body-sm text-body-sm text-text-secondary">Pedido recurrente programado: Jueves</span>
+<button class="px-space-md py-2 bg-surface-container-high hover:bg-surface-container-highest text-text-primary border-2 border-border-dark rounded-xl font-label-md text-label-md shadow-[2px_2px_0px_#1C1917] active:translate-x-0.5 active:translate-y-0.5 transition-all">
+              Actualizar Precios
+            </button>
+</div>
+</article>
+</section>
+<!-- COLUMNA DERECHA: PANEL MODAL DE ACTUALIZACIÓN & GRÁFICO HISTÓRICO (5 COLS) -->
+<section class="xl:col-span-5 flex flex-col gap-space-lg">
+<!-- PANEL / MODAL DESTACADA: ACTUALIZAR PRECIO DE INSUMO -->
+<div class="bg-surface-card border-2 border-border-dark rounded-xl shadow-[4px_4px_0px_#1C1917] overflow-hidden" id="modalPriceUpdate">
+<div class="bg-primary-container text-on-primary px-space-md py-3 border-b-2 border-border-dark flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[22px]">price_change</span>
+<h3 class="font-headline-sm text-headline-sm uppercase tracking-tight text-on-primary">Actualizar Precio de Insumo</h3>
+</div>
+<span class="px-2 py-0.5 bg-border-dark text-on-primary font-label-sm text-[11px] rounded uppercase font-bold tracking-wider">Activo</span>
+</div>
+<form class="p-space-md flex flex-col gap-space-md bg-surface-card" id="priceUpdateForm" onsubmit="event.preventDefault();">
+<!-- Campo Proveedor (Read Only) -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-text-secondary uppercase">Proveedor Asociado</label>
+<div class="p-2.5 bg-surface-container-low border-2 border-border-dark rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">storefront</span>
+<span class="font-label-md text-label-md text-text-primary">Carnes del Valle</span>
+</div>
+<span class="px-2 py-0.5 bg-secondary-fixed border border-border-dark text-on-secondary-fixed font-label-sm text-[11px] rounded uppercase">Caseta #18</span>
+</div>
+</div>
+<!-- Campo Insumo (Read Only Seleccionado) -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-text-secondary uppercase">Insumo Crítico</label>
+<div class="p-2.5 bg-surface-container-low border-2 border-border-dark rounded-xl flex items-center justify-between">
+<span class="font-label-md text-label-md text-text-primary">Carne de res (Pulpa Silpancho)</span>
+<span class="px-2 py-0.5 bg-surface-card border border-border-dark font-label-sm text-[11px] text-text-secondary rounded">Unidad: Kilogramo (kg)</span>
+</div>
+</div>
+<!-- Comparador Precio Anterior vs Nuevo Precio -->
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-text-secondary uppercase">Precio Anterior</label>
+<div class="h-12 px-3 bg-surface-container-high border-2 border-border-dark rounded-xl flex items-center justify-between">
+<span class="font-metric-num text-metric-num text-text-secondary line-through">48.00</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Bs/kg</span>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-primary uppercase font-bold flex items-center gap-1">
+                  Nuevo Precio
+                  <span class="material-symbols-outlined text-[14px]">edit</span>
+</label>
+<div class="relative h-12 border-2 border-primary-container rounded-xl shadow-[2px_2px_0px_#1C1917] bg-surface-card flex items-center overflow-hidden focus-within:ring-2 focus-within:ring-primary-container">
+<input class="w-full h-full px-3 font-metric-num text-metric-num text-primary font-bold bg-transparent outline-none" id="newPriceInput" type="text" value="56.00"/>
+<span class="pr-3 font-label-md text-label-md text-primary font-bold">Bs/kg</span>
+</div>
+</div>
+</div>
+<!-- Incremento calculado Badge -->
+<div class="p-2 bg-status-danger-bg border border-status-danger-border rounded-lg flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-status-danger-text flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">arrow_circle_up</span>Variación Detectada:
+              </span>
+<span class="font-label-md text-label-md text-status-danger-text font-bold">+8.00 Bs/kg (+16.7%)</span>
+</div>
+<!-- Fecha de vigencia -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-text-secondary uppercase">Fecha de Aplicación Inmediata</label>
+<div class="p-2.5 bg-surface-card border-2 border-border-dark rounded-xl flex items-center justify-between">
+<span class="font-body-md text-body-md text-text-primary">Hoy, 24 Octubre 2026 - 11:30 AM</span>
+<span class="material-symbols-outlined text-secondary text-[20px]">calendar_today</span>
+</div>
+</div>
+<!-- Motivo / Justificación -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-text-secondary uppercase">Motivo / Justificación de Mercado</label>
+<textarea class="p-2.5 bg-surface-card border-2 border-border-dark rounded-xl font-body-md text-body-md text-text-primary focus:outline-none focus:border-primary-container shadow-[2px_2px_0px_#1C1917] resize-none" rows="2">Incremento mayorista en mercado de origen La Cancha / flete de transporte frigorífico desde Santa Cruz.</textarea>
+</div>
+<!-- Toggle de Recálculo de Escandallos -->
+<div class="p-3 bg-ai-surface border-2 border-border-dark rounded-xl flex items-start gap-3">
+<label class="relative inline-flex items-center cursor-pointer mt-0.5">
+<input checked="" class="sr-only peer" id="autoRecalc" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-border-dark after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-card after:border-2 after:border-border-dark after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-status-success-border border-2 border-border-dark shadow-[2px_2px_0px_#1C1917]"></div>
+</label>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-text-primary leading-tight">Recalcular automáticamente escandallo</span>
+<span class="font-body-sm text-[11px] text-text-secondary">Impacta en tiempo real costos unitarios de Silpancho Clásico y Pique Macho en Cocina y POS.</span>
+</div>
+</div>
+<!-- Botones de Acción de la Modal -->
+<div class="flex flex-col gap-space-xs pt-1">
+<button class="min-h-12 w-full bg-primary-container hover:bg-primary text-on-primary border-2 border-border-dark rounded-xl font-label-md text-label-md shadow-[4px_4px_0px_#1C1917] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[2px_2px_0px_#1C1917] transition-all flex items-center justify-center gap-2" id="savePriceBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">save</span>
+<span>Guardar Nuevo Precio y Actualizar Escandallos</span>
+</button>
+<button class="min-h-10 w-full bg-surface-card hover:bg-surface-container-high text-text-secondary hover:text-text-primary border-2 border-border-dark rounded-xl font-label-md text-label-md active:translate-x-0.5 active:translate-y-0.5 transition-all" type="button">
+                Cancelar / Descartar
+              </button>
+</div>
+</form>
+</div>
+<!-- GRÁFICO DE LÍNEA: EVOLUCIÓN DEL PRECIO: CARNE DE RES (ÚLTIMAS 6 SEMANAS) -->
+<div class="bg-surface-card border-2 border-border-dark rounded-xl shadow-[4px_4px_0px_#1C1917] p-space-md flex flex-col gap-space-md">
+<div class="flex flex-col gap-1 border-b-2 border-border-dark pb-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase text-text-secondary">Monitor de Volatilidad</span>
+<span class="px-2 py-0.5 bg-status-danger-bg text-status-danger-text border border-status-danger-border font-label-sm text-[11px] rounded font-bold">Inflexión de Costo</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm uppercase text-text-primary">Evolución de Precio: Carne de Res</h3>
+<span class="font-body-sm text-body-sm text-text-secondary">Comportamiento últimas 6 semanas (Pulpa base para Silpancho)</span>
+</div>
+<!-- Representación Gráfica SVG Responsive Neo-Brutalista -->
+<div class="relative w-full bg-surface-canvas border-2 border-border-dark rounded-xl p-space-sm">
+<!-- Etiqueta Flotante sobre Sem 6 -->
+<div class="absolute top-2 right-4 bg-status-danger-bg border border-status-danger-border text-status-danger-text px-2 py-1 rounded shadow-[2px_2px_0px_#1C1917] text-right z-10">
+<span class="font-metric-num text-label-sm block leading-none">56.00 Bs/kg</span>
+<span class="font-label-sm text-[10px] uppercase font-bold">+8.00 Bs Salto Mayor</span>
+</div>
+<svg aria-label="Gráfico de evolución de precio" class="w-full h-48 overflow-visible" viewbox="0 0 500 240">
+<!-- Grilla de fondo -->
+<line stroke="#eee7e3" stroke-dasharray="4" stroke-width="1.5" x1="40" x2="480" y1="20" y2="20"></line>
+<line stroke="#eee7e3" stroke-dasharray="4" stroke-width="1.5" x1="40" x2="480" y1="65" y2="65"></line>
+<line stroke="#eee7e3" stroke-dasharray="4" stroke-width="1.5" x1="40" x2="480" y1="110" y2="110"></line>
+<line stroke="#eee7e3" stroke-dasharray="4" stroke-width="1.5" x1="40" x2="480" y1="155" y2="155"></line>
+<line stroke="#1C1917" stroke-width="2" x1="40" x2="480" y1="200" y2="200"></line>
+<!-- Etiquetas Eje Y -->
+<text fill="#57534E" font-family="Inter" font-size="11" text-anchor="end" x="32" y="25">56 Bs</text>
+<text fill="#57534E" font-family="Inter" font-size="11" text-anchor="end" x="32" y="70">52 Bs</text>
+<text fill="#57534E" font-family="Inter" font-size="11" text-anchor="end" x="32" y="115">48 Bs</text>
+<text fill="#57534E" font-family="Inter" font-size="11" text-anchor="end" x="32" y="160">44 Bs</text>
+<!-- Área bajo la curva con gradiente simulado Neo-brutalista -->
+<polygon fill="#ffdbd0" fill-opacity="0.45" points="60,135 140,128 220,120 300,110 380,110 460,25 460,200 60,200"></polygon>
+<!-- Línea de Tendencia Principal -->
+<polyline fill="none" points="60,135 140,128 220,120 300,110 380,110 460,25" stroke="#c2410c" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"></polyline>
+<!-- Puntos de Datos -->
+<!-- Sem 1: 46.00 Bs -->
+<circle cx="60" cy="135" fill="#FFFFFF" r="5" stroke="#1C1917" stroke-width="2.5"></circle>
+<text fill="#1C1917" font-family="Plus Jakarta Sans" font-size="10" font-weight="700" text-anchor="middle" x="60" y="152">46.00</text>
+<!-- Sem 2: 46.50 Bs -->
+<circle cx="140" cy="128" fill="#FFFFFF" r="5" stroke="#1C1917" stroke-width="2.5"></circle>
+<text fill="#1C1917" font-family="Plus Jakarta Sans" font-size="10" font-weight="700" text-anchor="middle" x="140" y="120">46.50</text>
+<!-- Sem 3: 47.00 Bs -->
+<circle cx="220" cy="120" fill="#FFFFFF" r="5" stroke="#1C1917" stroke-width="2.5"></circle>
+<text fill="#1C1917" font-family="Plus Jakarta Sans" font-size="10" font-weight="700" text-anchor="middle" x="220" y="112">47.00</text>
+<!-- Sem 4: 48.00 Bs Base -->
+<circle cx="300" cy="110" fill="#FFFFFF" r="5" stroke="#1C1917" stroke-width="2.5"></circle>
+<text fill="#1C1917" font-family="Plus Jakarta Sans" font-size="10" font-weight="700" text-anchor="middle" x="300" y="102">48.00</text>
+<!-- Sem 5: 48.00 Bs -->
+<circle cx="380" cy="110" fill="#FFFFFF" r="5" stroke="#1C1917" stroke-width="2.5"></circle>
+<text fill="#1C1917" font-family="Plus Jakarta Sans" font-size="10" font-weight="700" text-anchor="middle" x="380" y="102">48.00</text>
+<!-- Sem 6: 56.00 Bs Alerta -->
+<circle cx="460" cy="25" fill="#DC2626" r="7" stroke="#1C1917" stroke-width="2.5"></circle>
+<!-- Eje X - Semanas -->
+<text fill="#57534E" font-family="Inter" font-size="10" text-anchor="middle" x="60" y="218">Sem 1</text>
+<text fill="#57534E" font-family="Inter" font-size="9" text-anchor="middle" x="60" y="230">(15 Sep)</text>
+<text fill="#57534E" font-family="Inter" font-size="10" text-anchor="middle" x="140" y="218">Sem 2</text>
+<text fill="#57534E" font-family="Inter" font-size="9" text-anchor="middle" x="140" y="230">(22 Sep)</text>
+<text fill="#57534E" font-family="Inter" font-size="10" text-anchor="middle" x="220" y="218">Sem 3</text>
+<text fill="#57534E" font-family="Inter" font-size="9" text-anchor="middle" x="220" y="230">(29 Sep)</text>
+<text fill="#57534E" font-family="Inter" font-size="10" text-anchor="middle" x="300" y="218">Sem 4</text>
+<text fill="#57534E" font-family="Inter" font-size="9" text-anchor="middle" x="300" y="230">(06 Oct)</text>
+<text fill="#57534E" font-family="Inter" font-size="10" text-anchor="middle" x="380" y="218">Sem 5</text>
+<text fill="#57534E" font-family="Inter" font-size="9" text-anchor="middle" x="380" y="230">(13 Oct)</text>
+<text fill="#c2410c" font-family="Plus Jakarta Sans" font-size="10" font-weight="700" text-anchor="middle" x="460" y="218">Sem 6</text>
+<text fill="#c2410c" font-family="Plus Jakarta Sans" font-size="9" font-weight="700" text-anchor="middle" x="460" y="230">(24 Oct)</text>
+</svg>
+</div>
+<!-- Métricas comparativas y Alternativas sugeridas por IA -->
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="p-space-sm bg-surface-container-low border-2 border-border-dark rounded-xl flex flex-col">
+<span class="font-label-sm text-[11px] text-text-secondary uppercase">Promedio últimas 4 sem.</span>
+<span class="font-metric-num text-metric-num text-text-primary">47.38 Bs/kg</span>
+</div>
+<div class="p-space-sm bg-status-danger-bg border-2 border-status-danger-border rounded-xl flex flex-col">
+<span class="font-label-sm text-[11px] text-status-danger-text uppercase font-bold">Variación Mensual</span>
+<span class="font-metric-num text-metric-num text-status-danger-text">+16.7%</span>
+</div>
+</div>
+<!-- Recomendación de Alternativas por IA -->
+<div class="p-space-sm bg-ai-surface border-2 border-border-dark rounded-xl flex flex-col gap-space-xs shadow-[2px_2px_0px_#1C1917]">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-tertiary flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">smart_toy</span>Alternativas Monitoreadas por IA
+              </span>
+<span class="font-label-sm text-[10px] bg-tertiary-fixed text-on-tertiary-fixed-variant px-1.5 py-0.5 rounded font-bold">Comparativa</span>
+</div>
+<div class="flex flex-col gap-1 text-[12px] font-body-sm text-text-primary">
+<div class="flex items-center justify-between p-1 bg-surface-card rounded border border-border-dark">
+<span>Distribuidora El Chaqueño (Quillacollo)</span>
+<span class="font-bold text-status-success-text">50.50 Bs/kg (-9.8%)</span>
+</div>
+<div class="flex items-center justify-between p-1 bg-surface-card rounded border border-border-dark">
+<span>Frigorífico Los Valles (Av. Blanco Galindo)</span>
+<span class="font-bold text-text-secondary">52.00 Bs/kg (-7.1%)</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- NOTA AL PIE Y ESTADO OFFLINE RESILIENTE -->
+<footer class="p-space-md bg-surface-card border-2 border-border-dark rounded-xl shadow-[4px_4px_0px_#1C1917] flex flex-col sm:flex-row items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm text-text-secondary">
+<span class="material-symbols-outlined text-status-success-border text-[22px]">cloud_done</span>
+<span class="font-body-md text-body-md">
+          Todos los cambios de precios se guardan localmente y se sincronizan con las balanzas y módulos KDS/Caja al reconectar.
+        </span>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<span class="px-2.5 py-1 bg-status-success-bg border border-status-success-border text-status-success-text font-label-sm text-label-sm rounded-lg flex items-center gap-1 font-bold">
+<span class="w-2 h-2 rounded-full bg-status-success-border animate-ping"></span>
+          SQLite Local V4 • Silpanchería El Valle
+        </span>
+</div>
+</footer>
+</div>
+<!-- Micro-interacción Táctil Vanilla JS -->
+<script>
+    document.getElementById('savePriceBtn')?.addEventListener('click', function() {
+      const val = document.getElementById('newPriceInput')?.value || '56.00';
+      const btn = this;
+      const originalText = btn.innerHTML;
+
+      btn.innerHTML = '<span class="material-symbols-outlined animate-spin text-[20px]">sync</span><span>Actualizando Escandallos KDS...</span>';
+      btn.classList.add('bg-status-success-border');
+
+      setTimeout(() => {
+        btn.innerHTML = '<span class="material-symbols-outlined text-[20px]">check_circle</span><span>¡Precio de Pulpa (' + val + ' Bs) Sincronizado!</span>';
+
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+          btn.classList.remove('bg-status-success-border');
+        }, 2200);
+      }, 700);
+    });
+
+    document.getElementById('btnExport')?.addEventListener('click', function() {
+      alert('Exportando histórico consolidado de precios (Octubre 2026 - Cochabamba) a formato Excel / CSV para contabilidad.');
+    });
+
+    document.getElementById('btnNewSupplier')?.addEventListener('click', function() {
+      alert('Formulario de alta rápida de proveedor: Mercado La Cancha, Mataderos o Distribuidores Locales.');
+    });
+  </script>
+</div></main></div></body></html>
