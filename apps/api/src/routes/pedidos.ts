@@ -83,11 +83,15 @@ export const pedidosRoutes = new Hono()
     const area = c.req.query("area") as Area | undefined;
     const filas = await db.select().from(t.comandas);
     const items = await db.select().from(t.pedidoItems);
+    const pedidos = new Map((await db.select().from(t.pedidos)).map((pedido) => [pedido.id, pedido]));
     const productos = new Map((await db.select().from(t.productos)).map((p) => [p.id, p]));
     const activas = filas.filter((f) => f.estado !== "ENTREGADO" && (!area || f.area === area));
     return c.json(
       activas.map((f) => ({
         ...f,
+        fechaHora: pedidos.get(f.pedidoId)?.fechaHora,
+        modalidad: pedidos.get(f.pedidoId)?.modalidad,
+        mesa: pedidos.get(f.pedidoId)?.mesa ?? null,
         items: items.filter((i) => i.pedidoId === f.pedidoId && productos.get(i.productoId)?.area === f.area),
       })),
     );

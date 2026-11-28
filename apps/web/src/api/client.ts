@@ -1,4 +1,4 @@
-import type { Insumo, LineaReceta, Producto, RecomendacionCompra } from "@el-valle/core";
+import type { Insumo, LineaReceta, Producto, Proveedor, RecomendacionCompra } from "@el-valle/core";
 const BASE = "/api";
 async function pedir<T>(ruta: string, init?: RequestInit): Promise<T> {
   let res: Response;
@@ -11,17 +11,29 @@ async function pedir<T>(ruta: string, init?: RequestInit): Promise<T> {
   return res.json() as Promise<T>;
 }
 const post = <T,>(ruta: string, body: unknown) => pedir<T>(ruta, { method: "POST", body: JSON.stringify(body) });
-export interface Comanda { pedidoId: string; area: string; estado: string; items: { productoId: string; cantidad: number }[] }
+export interface Comanda {
+  pedidoId: string;
+  area: string;
+  estado: "PENDIENTE" | "EN_PREPARACION" | "LISTO";
+  fechaHora: string;
+  modalidad: "MESA" | "PARA_LLEVAR";
+  mesa: number | null;
+  items: { productoId: string; cantidad: number }[];
+}
 export const api = {
   health: () => pedir<{ok:boolean}>("/health"),
   catalogo: () => pedir<{productos:Producto[];insumos:Insumo[];recetas:LineaReceta[]}>("/catalogo"),
+  proveedores: () => pedir<Proveedor[]>("/proveedores"),
   inventario: () => pedir<{stock:Record<string,number>;alertas:{insumoId:string;nombre:string;stock:number;stockMinimo:number}[]}>("/inventario"),
   pedido: (body: unknown) => post<{pedidoId:string;total:number}>("/pedidos", body),
   comandas: (area:string) => pedir<Comanda[]>(`/comandas?area=${area}`),
   avanzar: (id:string, area:string) => post(`/comandas/${id}/${area}/avanzar`, {}),
   precio: (id:string, precioUnitario:number) => post<{impacto:{productoId:string;costoAntes:number;costoDespues:number;margenAntes:number;margenDespues:number}[]}>(`/insumos/${id}/precio`, {precioUnitario}),
   merma: (body:unknown) => post("/mermas",body),
-  ventas: () => pedir<{pedidos:{id:string;total:number;fechaHora:string}[];items:{pedidoId:string;cantidad:number;costoUnitario:number|null}[]}>("/ventas"),
+  ventas: () => pedir<{
+    pedidos: { id: string; total: number; fechaHora: string; modalidad: "MESA" | "PARA_LLEVAR"; mesa: number | null }[];
+    items: { pedidoId: string; productoId: string; cantidad: number; costoUnitario: number | null }[];
+  }>("/ventas"),
   decision: (body: unknown) => post("/ai/compras/decision", body),
   compras: () => pedir<{tradicional:RecomendacionCompra[];ia:{disponible:boolean;motivo?:string;resumen?:string;recomendaciones?:RecomendacionCompra[]}}>("/ai/compras"),
 };
