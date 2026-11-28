@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "description": "El Valle POS — Gestión inteligente para Silpanchería El Valle (Hackathon Cochabamba 2026)",
   "type": "module",
+  "packageManager": "pnpm@12.4.2",
   "scripts": {
     "dev": "pnpm -r --parallel --filter ./apps/* dev",
     "dev:api": "pnpm --filter @el-valle/api dev",
