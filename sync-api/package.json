@@ -1,0 +1,9 @@
+{
+  "name": "el-valle-sync-api",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "hono": "^4.6.12"
+  }
+}

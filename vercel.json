@@ -1,6 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
+    "sync": {
+      "root": "sync-api",
+      "framework": "hono"
+    },
     "web": {
       "root": ".",
       "framework": "vite",
@@ -9,6 +13,10 @@
     }
   },
   "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": { "service": "sync" }
+    },
     {
       "source": "/(.*)",
       "destination": { "service": "web" }

@@ -19,6 +19,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
     suggestions,
     setIsCopilotOpen,
     syncStatus,
+    sharedSyncStatus,
     resetDemoData,
   } = useStore();
 
@@ -190,7 +191,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
                 {syncStatus === 'offline' ? 'Modo Local Offline' : 'Modo Local Activo'}
               </span>
               <span className="font-sans text-xs font-bold text-text-primary">
-                {syncStatus === 'offline' ? 'Cola local en espera' : 'Sincronización continua'}
+                {syncStatus === 'offline'
+                  ? 'Cola local en espera'
+                  : sharedSyncStatus === 'conectado'
+                  ? 'Sincronizado con otros equipos'
+                  : sharedSyncStatus === 'conectando'
+                  ? 'Conectando…'
+                  : 'Sin servidor: solo este equipo'}
               </span>
             </div>
           </div>

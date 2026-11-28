@@ -4,6 +4,7 @@ import type { Request, Response } from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI, Type } from '@google/genai';
+import { handleGetState, handlePutState } from './sync-api/routes.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -27,10 +28,30 @@ function getGeminiClient(): GoogleGenAI | null {
 
 async function startServer() {
   const app = express();
-  app.use(express.json({ limit: '1mb' }));
+  app.use(express.json({ limit: '5mb' }));
 
   app.get('/api/health', (_req: Request, res: Response) => {
     res.json({ ok: true, service: 'el-valle-pos' });
+  });
+
+  // Estado compartido entre pestañas y dispositivos (pedidos, comandas, inventario).
+  app.get('/api/state', async (req: Request, res: Response) => {
+    try {
+      const since = typeof req.query.since === 'string' ? req.query.since : undefined;
+      const r = await handleGetState(since);
+      res.set('Cache-Control', 'no-store').status(r.status).json(r.body);
+    } catch (err) {
+      res.status(503).json({ error: err instanceof Error ? err.message : 'Error de almacenamiento' });
+    }
+  });
+
+  app.put('/api/state', async (req: Request, res: Response) => {
+    try {
+      const r = await handlePutState(req.body);
+      res.status(r.status).json(r.body);
+    } catch (err) {
+      res.status(503).json({ error: err instanceof Error ? err.message : 'Error de almacenamiento' });
+    }
   });
 
   app.post('/api/copilot/analyze', async (req: Request, res: Response) => {

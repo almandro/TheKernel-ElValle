@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { useSharedSync, type SharedSyncStatus } from './sharedSync';
 import {
   IMG_SILPANCHO,
   INITIAL_BEEF_PRICE_HISTORY,
@@ -38,7 +39,7 @@ export interface DishFinancials {
   status: 'critico' | 'advertencia' | 'saludable';
 }
 
-interface PersistedState {
+export interface PersistedState {
   menu: MenuItem[];
   inventory: InventoryItem[];
   orders: Order[];
@@ -81,6 +82,7 @@ interface StoreContextValue {
   setIsCopilotOpen: (open: boolean) => void;
 
   syncStatus: SyncStatus;
+  sharedSyncStatus: SharedSyncStatus;
   setSyncStatus: (s: SyncStatus) => void;
   offlineQueue: Order[];
 
@@ -267,6 +269,50 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     nextOrderId,
     aiStrategyApplied,
   ]);
+
+  // Sincronización entre pestañas y dispositivos (ver sharedSync.ts).
+  const sharedState = useMemo<PersistedState>(
+    () => ({
+      menu,
+      inventory,
+      orders,
+      offlineQueue,
+      suppliers,
+      beefPriceHistory,
+      suggestions,
+      nextOrderId,
+      aiStrategyApplied,
+    }),
+    [menu, inventory, orders, offlineQueue, suppliers, beefPriceHistory, suggestions, nextOrderId, aiStrategyApplied]
+  );
+
+  const applyRemoteState = (remote: PersistedState) => {
+    const knownIds = new Set(orders.map((o) => o.id));
+    const nuevos = remote.orders.filter((o) => !knownIds.has(o.id));
+    setMenu(remote.menu);
+    setInventory(remote.inventory);
+    setOrders(remote.orders);
+    setOfflineQueue(remote.offlineQueue ?? []);
+    setSuppliers(remote.suppliers);
+    setBeefPriceHistory(remote.beefPriceHistory);
+    setSuggestions(remote.suggestions);
+    setNextOrderId(remote.nextOrderId);
+    setAiStrategyApplied(remote.aiStrategyApplied);
+    if (nuevos.length > 0 && nuevos.length <= 5) {
+      pushToast(
+        nuevos.length === 1 ? `Nuevo pedido #${nuevos[0].id}` : `${nuevos.length} pedidos nuevos`,
+        'Recibido desde otro dispositivo.',
+        'info'
+      );
+    }
+  };
+
+  const { status: sharedSyncStatus, forceNextPush } = useSharedSync({
+    state: sharedState,
+    applyRemote: applyRemoteState,
+    paused: syncStatus === 'offline',
+    storageKey: STORAGE_KEY,
+  });
 
   // Helper to apply inventory deductions & sales increments for committed orders
   const commitOrdersToStore = (newOrders: Order[]) => {
@@ -812,6 +858,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   const resetDemoData = () => {
+    forceNextPush(); // la restauración reemplaza también el estado compartido
     localStorage.removeItem(STORAGE_KEY);
     setMenu(INITIAL_MENU);
     setInventory(INITIAL_INVENTORY);
@@ -839,6 +886,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         isCopilotOpen,
         setIsCopilotOpen,
         syncStatus,
+        sharedSyncStatus,
         setSyncStatus,
         offlineQueue,
         menu,
