@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#8a3b12"/>
+  <ellipse cx="256" cy="276" rx="170" ry="120" fill="#e9b872"/>
+  <circle cx="256" cy="262" r="56" fill="#fffaf3"/>
+  <circle cx="256" cy="262" r="26" fill="#f2a81d"/>
+  <text x="256" y="120" font-family="sans-serif" font-size="72" font-weight="700" fill="#fffaf3" text-anchor="middle">EV</text>
+</svg>
