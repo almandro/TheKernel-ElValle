@@ -1,0 +1,8 @@
+[
+  { "id": "MER-01", "fecha": "2026-11-22", "insumoId": "INS-07", "cantidad": 250, "motivo": "Tomate sobre-maduro descartado en limpieza" },
+  { "id": "MER-02", "fecha": "2026-11-23", "insumoId": "INS-08", "cantidad": 180, "motivo": "Descarte de capas externas dañadas" },
+  { "id": "MER-03", "fecha": "2026-11-24", "insumoId": "INS-10", "cantidad": 350, "motivo": "Recambio de aceite quemado en freidora" },
+  { "id": "MER-04", "fecha": "2026-11-25", "insumoId": "INS-04", "cantidad": 2, "motivo": "Huevos quebrados durante recepción" },
+  { "id": "MER-05", "fecha": "2026-11-26", "insumoId": "INS-11", "cantidad": 400, "motivo": "Naranjas con daño en cáscara" },
+  { "id": "MER-06", "fecha": "2026-11-27", "insumoId": "INS-01", "cantidad": 180, "motivo": "Recorte de nervios y grasa no aprovechable" }
+]

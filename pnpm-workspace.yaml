@@ -1,0 +1,6 @@
+packages:
+  - "packages/*"
+  - "apps/*"
+  - "data"
+allowBuilds:
+  esbuild: true

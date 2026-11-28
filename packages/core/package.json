@@ -1,0 +1,25 @@
+{
+  "name": "@el-valle/core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reglas de negocio deterministas (funciones puras) compartidas por web y api",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@el-valle/data": "workspace:*",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8"
+  }
+}

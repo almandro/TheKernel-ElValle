@@ -1,0 +1,15 @@
+[
+  { "insumoId": "INS-01", "stock": 2500 },
+  { "insumoId": "INS-02", "stock": 5000 },
+  { "insumoId": "INS-03", "stock": 6000 },
+  { "insumoId": "INS-04", "stock": 60 },
+  { "insumoId": "INS-05", "stock": 2000 },
+  { "insumoId": "INS-06", "stock": 30 },
+  { "insumoId": "INS-07", "stock": 2500 },
+  { "insumoId": "INS-08", "stock": 2000 },
+  { "insumoId": "INS-09", "stock": 600 },
+  { "insumoId": "INS-10", "stock": 4000 },
+  { "insumoId": "INS-11", "stock": 3500 },
+  { "insumoId": "INS-12", "stock": 48 },
+  { "insumoId": "INS-13", "stock": 100 }
+]
