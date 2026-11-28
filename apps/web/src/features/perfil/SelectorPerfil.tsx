@@ -1,24 +1,3 @@
 import { Link } from "react-router-dom";
-
-const PERFILES = [
-  { ruta: "/mesero", titulo: "Mesero / Caja", detalle: "Registrar pedidos en mesa o para llevar" },
-  { ruta: "/cocina", titulo: "Cocina", detalle: "Comandas de platos" },
-  { ruta: "/barra", titulo: "Barra", detalle: "Comandas de bebidas" },
-  { ruta: "/admin", titulo: "Administrador", detalle: "Ventas, stock, márgenes y compras" },
-];
-
-export function SelectorPerfil() {
-  return (
-    <section>
-      <h1>¿Quién usa este dispositivo?</h1>
-      <div className="grilla-perfiles">
-        {PERFILES.map((p) => (
-          <Link key={p.ruta} to={p.ruta} className="tarjeta">
-            <strong>{p.titulo}</strong>
-            <span>{p.detalle}</span>
-          </Link>
-        ))}
-      </div>
-    </section>
-  );
-}
+const perfiles=[{ruta:"/mesero",titulo:"Mesero / Caja",detalle:"Tomar pedidos y cobrar",icono:"✺"},{ruta:"/cocina",titulo:"Cocina",detalle:"Preparar los platos",icono:"◉"},{ruta:"/barra",titulo:"Barra",detalle:"Atender las bebidas",icono:"◒"},{ruta:"/admin",titulo:"Administración",detalle:"Cuidar el negocio",icono:"✳"}];
+export function SelectorPerfil(){return <section><div className="hero"><div><div className="eyebrow">COCHABAMBA · BOLIVIA</div><h1>El sabor de casa,<br/><em>bien organizado.</em></h1><p>Bienvenidos a El Valle. Todo lo que necesitas para atender con el corazón y trabajar en equipo.</p><span className="hero-tag">TRADICIÓN QUE NOS UNE</span></div><div className="hero-art" aria-hidden="true"><span>✺</span><b>EL<br/>VALLE</b><small>COCINA COCHABAMBINA</small></div></div><div className="section-title"><div><div className="eyebrow">EMPECEMOS</div><h2>¿Quién usa este dispositivo?</h2></div><span>Elige tu espacio de trabajo</span></div><div className="grilla-perfiles">{perfiles.map(p=><Link key={p.ruta} to={p.ruta} className="tarjeta"><span className="card-icon">{p.icono}</span><strong>{p.titulo}</strong><span>{p.detalle}</span></Link>)}</div></section>}

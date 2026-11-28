@@ -6,7 +6,7 @@
   "type": "module",
   "packageManager": "pnpm@12.4.2",
   "scripts": {
-    "dev": "pnpm -r --parallel --filter ./apps/* dev",
+    "dev": "pnpm -r --parallel --filter @el-valle/api --filter @el-valle/web run dev",
     "dev:api": "pnpm --filter @el-valle/api dev",
     "dev:web": "pnpm --filter @el-valle/web dev",
     "build": "pnpm -r build",

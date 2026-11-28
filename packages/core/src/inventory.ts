@@ -4,7 +4,7 @@
  */
 import { obtener, type Catalogo } from "./catalogo.js";
 import type { Consumo, Merma, Pedido, Stock } from "./domain/types.js";
-import { ENVASES_POR_PLATO, INSUMO_ENVASE } from "./reglas.js";
+import { ENVASES_POR_PLATO } from "./reglas.js";
 
 function sumar(consumo: Consumo, insumoId: string, cantidad: number): void {
   consumo[insumoId] = (consumo[insumoId] ?? 0) + cantidad;
@@ -16,11 +16,15 @@ export function consumoPedido(pedido: Pick<Pedido, "modalidad" | "items">, catal
   for (const item of pedido.items) {
     const producto = obtener(catalogo.productos, item.productoId, "Producto");
     const receta = catalogo.recetas.get(producto.id) ?? [];
+    if (!receta.length) throw new Error(`Producto sin receta: ${producto.id}`);
     for (const linea of receta) {
+      obtener(catalogo.insumos, linea.insumoId, "Insumo");
       sumar(consumo, linea.insumoId, linea.cantidad * item.cantidad);
     }
     if (pedido.modalidad === "PARA_LLEVAR" && producto.area === "COCINA") {
-      sumar(consumo, INSUMO_ENVASE, ENVASES_POR_PLATO * item.cantidad);
+      const envases = [...catalogo.insumos.values()].filter((i) => i.esEnvase);
+      if (envases.length !== 1) throw new Error("Debe configurarse un insumo de envase");
+      sumar(consumo, envases[0]!.id, ENVASES_POR_PLATO * item.cantidad);
     }
   }
   return consumo;

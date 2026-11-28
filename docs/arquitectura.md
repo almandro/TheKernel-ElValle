@@ -18,7 +18,7 @@ Las usan la API (fuente de verdad) y la PWA (cálculos sin conexión).
 | Enrutamiento Cocina/Barra | `core/src/routing.ts` | No |
 | Estados de comanda | `core/src/orderStatus.ts` | No |
 | Regla tradicional de compra (línea base) | `core/src/purchasing.ts` | No |
-| Compras inteligentes | `api/src/ai/compras.ts` | **Sí** (pendiente) |
+| Compras inteligentes | `apps/api/src/ai/compras.ts` | **Sí**, cuando hay clave y conexión |
 
 ## Componentes
 

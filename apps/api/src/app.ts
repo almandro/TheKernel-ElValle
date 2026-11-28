@@ -3,6 +3,7 @@ import { cors } from "hono/cors";
 import { logger } from "hono/logger";
 import { streamSSE } from "hono/streaming";
 import { suscribir, type Evento } from "./events.js";
+import { adminRoutes } from "./routes/admin.js";
 import { aiRoutes } from "./routes/ai.js";
 import { catalogoRoutes } from "./routes/catalogo.js";
 import { pedidosRoutes } from "./routes/pedidos.js";
@@ -41,6 +42,7 @@ export const app = new Hono()
       }
     }),
   )
+  .route("/", adminRoutes)
   .route("/", catalogoRoutes)
   .route("/", pedidosRoutes)
   .route("/", preciosRoutes)

@@ -22,6 +22,7 @@ export const insumos = sqliteTable("insumos", {
   costoUnitario: real("costo_unitario").notNull(),
   stockMinimo: real("stock_minimo").notNull(),
   stock: real("stock").notNull(),
+  esEnvase: integer("es_envase", { mode: "boolean" }).notNull().default(false),
 });
 
 export const recetas = sqliteTable(
@@ -66,6 +67,7 @@ export const pedidoItems = sqliteTable("pedido_items", {
   cantidad: integer("cantidad").notNull(),
   /** Precio congelado al momento de la venta. */
   precioUnitario: real("precio_unitario").notNull(),
+  costoUnitario: real("costo_unitario"),
 });
 
 export const comandas = sqliteTable(

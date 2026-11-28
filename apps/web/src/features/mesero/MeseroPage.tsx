@@ -1,22 +1,13 @@
-import { formatearBs } from "@el-valle/core";
+import { useState } from "react";
+import { formatearBs, totalPedido } from "@el-valle/core";
+import { api } from "../../api/client";
 import { useCatalogo } from "../../hooks/useCatalogo";
 
-/** PLACEHOLDER: aquí irá la toma de pedidos (mesa / para llevar) y el total a cobrar. */
 export function MeseroPage() {
-  const estado = useCatalogo();
-  if (!estado) return <p>Cargando menú…</p>;
-
-  return (
-    <section>
-      <h1>Mesero / Caja</h1>
-      <p className="nota">Pantalla pendiente. Menú cargado desde: {estado.origen}.</p>
-      <ul className="lista">
-        {estado.productos.map((p) => (
-          <li key={p.id}>
-            {p.nombre} — {formatearBs(p.precioVenta)} <small>({p.area})</small>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
+  const estado=useCatalogo(); const [cantidades,setCantidades]=useState<Record<string,number>>({});
+  const [modalidad,setModalidad]=useState<"MESA"|"PARA_LLEVAR">("MESA"); const [mesa,setMesa]=useState(1); const [mensaje,setMensaje]=useState(""); const [ocupado,setOcupado]=useState(false);
+  if(!estado) return <p>Cargando menú…</p>;
+  const items=Object.entries(cantidades).filter(([,n])=>n>0).map(([productoId,cantidad])=>({productoId,cantidad}));
+  async function enviar(){ setOcupado(true); setMensaje(""); try { const r=await api.pedido({modalidad,...(modalidad==="MESA"?{mesa}:{}),items}); setMensaje(`Pedido registrado · ${formatearBs(r.total)}`); setCantidades({}); } catch(e){setMensaje((e as Error).message);} finally{setOcupado(false);} }
+  return <section><div className="eyebrow">LA MESA ESTÁ SERVIDA</div><h1>Nuevo pedido</h1><p className="intro">El sabor del valle, directo a la mesa.</p><div className="order-layout"><div><div className="section-title"><h2>El menú</h2><span>Preparado con tradición</span></div><div className="menu-grid">{estado.productos.map(p=><article className="menu-card" key={p.id}><div className="card-icon">{p.area==="COCINA"?"✺":"◒"}</div><small>{p.categoria}</small><h3>{p.nombre}</h3><strong>{formatearBs(p.precioVenta)}</strong><div className="stepper"><button aria-label={`Quitar ${p.nombre}`} onClick={()=>setCantidades({...cantidades,[p.id]:Math.max(0,(cantidades[p.id]||0)-1)})}>−</button><span>{cantidades[p.id]||0}</span><button aria-label={`Agregar ${p.nombre}`} onClick={()=>setCantidades({...cantidades,[p.id]:(cantidades[p.id]||0)+1})}>+</button></div></article>)}</div></div><aside className="panel"><h2>Tu pedido</h2><label>Modalidad<select value={modalidad} onChange={e=>setModalidad(e.target.value as typeof modalidad)}><option value="MESA">En mesa</option><option value="PARA_LLEVAR">Para llevar</option></select></label>{modalidad==="MESA"&&<label>Número de mesa<input type="number" min="1" value={mesa} onChange={e=>setMesa(Number(e.target.value))}/></label>}<div className="receipt">{items.length?items.map(i=><p key={i.productoId}><span>{i.cantidad} × {estado.catalogo.productos.get(i.productoId)?.nombre}</span></p>):<p>Agrega productos para comenzar.</p>}</div><div className="total"><span>Total</span><strong>{formatearBs(totalPedido(items,estado.catalogo))}</strong></div><button className="primary" disabled={!items.length||ocupado} onClick={enviar}>Enviar pedido</button>{mensaje&&<p role="status">{mensaje}</p>}<small>El pedido requiere conexión con la API local.</small></aside></div></section>;
 }

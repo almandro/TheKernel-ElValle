@@ -11,5 +11,5 @@
   { "id": "INS-10", "nombre": "Aceite vegetal de fritura", "unidad": "ml", "proveedorId": "PROV-02", "costoUnitario": 0.016, "stockMinimo": 1500 },
   { "id": "INS-11", "nombre": "Naranja fresca para jugo", "unidad": "g", "proveedorId": "PROV-06", "costoUnitario": 0.0072, "stockMinimo": 2000 },
   { "id": "INS-12", "nombre": "Soda / Gaseosa botella 500 ml", "unidad": "unid", "proveedorId": "PROV-07", "costoUnitario": 4.5, "stockMinimo": 20 },
-  { "id": "INS-13", "nombre": "Envase desechable (solo para llevar)", "unidad": "unid", "proveedorId": "PROV-08", "costoUnitario": 0.8, "stockMinimo": 30 }
+  { "id": "INS-13", "esEnvase": true, "nombre": "Envase desechable (solo para llevar)", "unidad": "unid", "proveedorId": "PROV-08", "costoUnitario": 0.8, "stockMinimo": 30 }
 ]

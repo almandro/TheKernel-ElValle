@@ -25,8 +25,8 @@ describe("estados de comanda", () => {
   it("avanza un paso a la vez", () => {
     expect(siguienteEstado("PENDIENTE")).toBe("EN_PREPARACION");
     expect(puedeTransicionar("PENDIENTE", "LISTO")).toBe(false);
-    const c = avanzarComanda({ pedidoId: "X", area: "COCINA", estado: "LISTO", items: [] });
-    expect(c.estado).toBe("ENTREGADO");
+    const c = avanzarComanda({ pedidoId: "X", area: "COCINA", estado: "EN_PREPARACION", items: [] });
+    expect(c.estado).toBe("LISTO");
     expect(() => avanzarComanda(c)).toThrow();
   });
 });
@@ -49,5 +49,17 @@ describe("regla tradicional de compra", () => {
     const recs = reglaTradicionalCompra({ ...stockInicial, "INS-01": 440 }, seed.insumos, "2026-11-28");
     expect(recs).toHaveLength(1);
     expect(recs[0]).toMatchObject({ insumoId: "INS-01", cantidad: 2560, origen: "REGLA_TRADICIONAL" });
+  });
+});
+
+describe("catálogo configurable", () => {
+  it("utiliza el envase marcado en el catálogo y no un ID específico", async () => {
+    const { crearCatalogo, consumoPedido } = await import("../src/index.js");
+    const insumos = seed.insumos.map(i => i.esEnvase ? { ...i, id: "ENVASE-NUEVO" } : i);
+    const catalogo = crearCatalogo(seed.menu, insumos, seed.recetas);
+    const plato = seed.menu.find(p => p.area === "COCINA")!;
+    const consumo = consumoPedido({ modalidad: "PARA_LLEVAR", items: [{ productoId: plato.id, cantidad: 2 }] }, catalogo);
+    expect(consumo["ENVASE-NUEVO"]).toBe(2);
+    expect(consumo["INS-13"]).toBeUndefined();
   });
 });

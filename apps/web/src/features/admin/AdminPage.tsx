@@ -1,39 +1,13 @@
+import { useEffect, useState } from "react";
 import { costearMenu, formatearBs, formatearPorcentaje } from "@el-valle/core";
+import { api, escucharEventos } from "../../api/client";
 import { useCatalogo } from "../../hooks/useCatalogo";
-
-/**
- * PLACEHOLDER: ventas, alertas de stock, márgenes y "Compras inteligentes".
- * La tabla de márgenes ya se calcula en el dispositivo con @el-valle/core (funciona offline).
- */
-export function AdminPage() {
-  const estado = useCatalogo();
-  if (!estado) return <p>Cargando…</p>;
-  const nombres = new Map(estado.productos.map((p) => [p.id, p.nombre]));
-
-  return (
-    <section>
-      <h1>Administrador</h1>
-      <p className="nota">Pantalla pendiente. Vista previa de costos calculados localmente:</p>
-      <table>
-        <thead>
-          <tr>
-            <th>Producto</th>
-            <th>Precio</th>
-            <th>Costo</th>
-            <th>Margen</th>
-          </tr>
-        </thead>
-        <tbody>
-          {costearMenu(estado.catalogo).map((c) => (
-            <tr key={c.productoId}>
-              <td>{nombres.get(c.productoId)}</td>
-              <td>{formatearBs(c.precioVenta)}</td>
-              <td>{formatearBs(c.costo)}</td>
-              <td>{formatearPorcentaje(c.margen)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </section>
-  );
+export function AdminPage(){
+ const [version,setVersion]=useState(0); const catalogo=useCatalogo(version); const [impacto,setImpacto]=useState<Awaited<ReturnType<typeof api.precio>>["impacto"]>([]); const [inventario,setInventario]=useState<Awaited<ReturnType<typeof api.inventario>>>(); const [ventas,setVentas]=useState<Awaited<ReturnType<typeof api.ventas>>>(); const [compras,setCompras]=useState<Awaited<ReturnType<typeof api.compras>>>(); const [id,setId]=useState(""); const [precio,setPrecio]=useState(""); const [cantidad,setCantidad]=useState(""); const [motivo,setMotivo]=useState(""); const [mensaje,setMensaje]=useState("");
+ async function cargar(){try{const [i,v]=await Promise.all([api.inventario(),api.ventas()]);setInventario(i);setVentas(v);}catch{setMensaje("Sin conexión con la API. Se muestran los costos del catálogo guardado.");}}
+ useEffect(()=>{void cargar();return escucharEventos(()=>void cargar());},[]);
+ if(!catalogo)return <p>Cargando…</p>;
+ const nombres=new Map(catalogo.productos.map(p=>[p.id,p.nombre])); const insumos=new Map(catalogo.insumos.map(i=>[i.id,i]));
+ async function accion(fn:()=>Promise<unknown>){try{await fn();setMensaje("Cambio guardado.");await cargar();setVersion(v=>v+1);}catch(e){setMensaje((e as Error).message);}}
+ return <section key={version}><div className="eyebrow">UNA MIRADA AL NEGOCIO</div><h1>Administración</h1><p className="intro">Las cuentas claras, el sabor de siempre.</p>{mensaje&&<p role="status" className="notice">{mensaje}</p>}<div className="stats"><div className="panel"><small>VENTAS REGISTRADAS</small><strong>{formatearBs(ventas?.pedidos.reduce((s,p)=>s+p.total,0)||0)}</strong><span>Incluye historial sintético</span></div><div className="panel"><small>ALERTAS DE STOCK</small><strong>{inventario?.alertas.length??"—"}</strong><span>Por debajo del mínimo</span></div><div className="panel"><small>PEDIDOS</small><strong>{ventas?.pedidos.length??"—"}</strong><span>Históricos y actuales</span></div></div><div className="admin-grid"><div className="panel"><h2>Alertas de inventario</h2>{inventario?.alertas.length?inventario.alertas.map(a=><p className="alert" key={a.insumoId}><strong>{a.nombre}</strong><br/>{a.stock} / mínimo {a.stockMinimo} {insumos.get(a.insumoId)?.unidad}</p>):<p>Sin alertas disponibles.</p>}</div><div className="panel"><h2>Actualizar precio o registrar merma</h2><label>Insumo<select value={id} onChange={e=>setId(e.target.value)}><option value="">Selecciona un insumo</option>{catalogo.insumos.map(i=><option key={i.id} value={i.id}>{i.nombre} ({i.unidad})</option>)}</select></label><label>Precio en Bs por unidad base<input type="number" min="0" step="any" value={precio} onChange={e=>setPrecio(e.target.value)}/></label><button disabled={!id||!precio} onClick={()=>void accion(async()=>{const resultado=await api.precio(id,Number(precio));setImpacto(resultado.impacto);})}>Actualizar precio</button><hr/><label>Cantidad de merma<input type="number" min="0" step="any" value={cantidad} onChange={e=>setCantidad(e.target.value)}/></label><label>Motivo<input value={motivo} onChange={e=>setMotivo(e.target.value)}/></label><button disabled={!id||!cantidad||!motivo} onClick={()=>void accion(()=>api.merma({insumoId:id,cantidad:Number(cantidad),motivo}))}>Registrar merma</button></div></div>{impacto.length>0&&<div className="panel table-wrap"><h2>Impacto del cambio de precio</h2><table><thead><tr><th>Producto</th><th>Costo anterior</th><th>Costo nuevo</th><th>Margen anterior</th><th>Margen nuevo</th></tr></thead><tbody>{impacto.map(i=><tr key={i.productoId}><td>{nombres.get(i.productoId)}</td><td>{formatearBs(i.costoAntes)}</td><td>{formatearBs(i.costoDespues)}</td><td>{formatearPorcentaje(i.margenAntes)}</td><td>{formatearPorcentaje(i.margenDespues)}</td></tr>)}</tbody></table></div>}<div className="panel table-wrap"><h2>Costos y márgenes actuales</h2><table><thead><tr><th>Producto</th><th>Precio</th><th>Costo</th><th>Margen</th></tr></thead><tbody>{costearMenu(catalogo.catalogo).map(c=><tr key={c.productoId}><td>{nombres.get(c.productoId)}</td><td>{formatearBs(c.precioVenta)}</td><td>{formatearBs(c.costo)}</td><td>{formatearPorcentaje(c.margen)}</td></tr>)}</tbody></table></div><div className="panel"><div className="section-title"><div><div className="eyebrow">APOYO PARA DECIDIR</div><h2>Compras inteligentes</h2></div><button onClick={async()=>{try{setCompras(await api.compras());}catch(e){setMensaje((e as Error).message);}}}>Consultar recomendaciones</button></div><p>Compara las sugerencias antes de decidir. La información es sintética y el historial es limitado.</p>{compras&&<div className="admin-grid"><div><h3>Regla tradicional</h3>{compras.tradicional.length?compras.tradicional.map(r=><p key={r.insumoId}><strong>{insumos.get(r.insumoId)?.nombre}</strong>: {r.cantidad} {insumos.get(r.insumoId)?.unidad}<br/><small>{r.justificacion}</small></p>):<p>No hay reposiciones bajo el mínimo.</p>}</div><div><h3>Asistente IA</h3><p>{compras.ia.disponible?compras.ia.resumen:compras.ia.motivo}</p>{compras.ia.recomendaciones?.map(r=><p key={r.insumoId}><strong>{insumos.get(r.insumoId)?.nombre}</strong>: {r.cantidad} {insumos.get(r.insumoId)?.unidad} · {r.fechaCompra}<br/><small>{r.justificacion}</small><br/><button onClick={async()=>{try{await api.decision({...r,decision:"APROBADA",cantidadAprobada:r.cantidad});setMensaje("Recomendación aprobada y registrada; no se realizó ninguna compra.");}catch(e){setMensaje((e as Error).message);}}}>Aprobar</button> <button onClick={async()=>{try{await api.decision({...r,decision:"RECHAZADA"});setMensaje("Recomendación rechazada y registrada.");}catch(e){setMensaje((e as Error).message);}}}>Rechazar</button></p>)}</div></div>}</div></section>;
 }

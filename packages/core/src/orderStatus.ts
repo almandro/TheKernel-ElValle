@@ -1,11 +1,11 @@
-/** Máquina de estados de una comanda: PENDIENTE → EN_PREPARACION → LISTO → ENTREGADO. */
+/** Máquina de estados de una comanda: PENDIENTE → EN_PREPARACION → LISTO. */
 import type { Comanda, EstadoComanda } from "./domain/types.js";
 
-export const ORDEN_ESTADOS: readonly EstadoComanda[] = ["PENDIENTE", "EN_PREPARACION", "LISTO", "ENTREGADO"];
+export const ORDEN_ESTADOS: readonly EstadoComanda[] = ["PENDIENTE", "EN_PREPARACION", "LISTO"];
 
 export function siguienteEstado(estado: EstadoComanda): EstadoComanda | null {
   const i = ORDEN_ESTADOS.indexOf(estado);
-  return ORDEN_ESTADOS[i + 1] ?? null;
+  return i < 0 ? null : ORDEN_ESTADOS[i + 1] ?? null;
 }
 
 /** Solo se permite avanzar un paso a la vez. */

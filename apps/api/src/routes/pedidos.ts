@@ -2,6 +2,7 @@ import {
   alertasStockMinimo,
   avanzarComanda,
   consumoPedido,
+  costoProducto,
   CrearPedidoSchema,
   descontarInventario,
   enrutarPedido,
@@ -11,16 +12,11 @@ import {
 import { zValidator } from "@hono/zod-validator";
 import { and, eq } from "drizzle-orm";
 import { Hono } from "hono";
+import { randomUUID } from "node:crypto";
 import { db } from "../db/client.js";
 import * as t from "../db/schema.js";
 import { emitir } from "../events.js";
 import { cargarEstado } from "../repo.js";
-
-/** Siguiente id correlativo: PED-101, PED-102… */
-function siguienteId(ids: string[]): string {
-  const max = Math.max(0, ...ids.map((id) => Number(id.replace("PED-", "")) || 0));
-  return `PED-${String(max + 1).padStart(3, "0")}`;
-}
 
 export const pedidosRoutes = new Hono()
   /**
@@ -32,12 +28,12 @@ export const pedidosRoutes = new Hono()
 
     const resultado = await db.transaction(async (tx) => {
       const { catalogo, stock, insumos } = await cargarEstado(tx);
+      if (entrada.items.some(i => !catalogo.productos.has(i.productoId))) return { ok: false as const, invalido: true as const, faltantes: [] };
       const consumo = consumoPedido(entrada, catalogo);
       const descuento = descontarInventario(stock, consumo);
       if (!descuento.ok) return { ok: false as const, faltantes: descuento.faltantes };
 
-      const ids = (await tx.select({ id: t.pedidos.id }).from(t.pedidos)).map((r) => r.id);
-      const id = siguienteId(ids);
+      const id = randomUUID();
       const ahora = new Date().toISOString();
 
       await tx.insert(t.pedidos).values({
@@ -53,6 +49,7 @@ export const pedidosRoutes = new Hono()
           productoId: i.productoId,
           cantidad: i.cantidad,
           precioUnitario: catalogo.productos.get(i.productoId)!.precioVenta,
+          costoUnitario: costoProducto(i.productoId, catalogo) + (entrada.modalidad === "PARA_LLEVAR" && catalogo.productos.get(i.productoId)!.area === "COCINA" ? [...catalogo.insumos.values()].find(insumo => insumo.esEnvase)!.costoUnitario : 0),
         })),
       );
       const comandas = enrutarPedido({ id, items: entrada.items }, catalogo);
@@ -72,7 +69,10 @@ export const pedidosRoutes = new Hono()
       };
     });
 
-    if (!resultado.ok) return c.json({ error: "Stock insuficiente", faltantes: resultado.faltantes }, 409);
+    if (!resultado.ok) {
+      if ("invalido" in resultado) return c.json({ error: "Producto no encontrado" }, 400);
+      return c.json({ error: "Stock insuficiente", faltantes: resultado.faltantes }, 409);
+    }
     emitir({ tipo: "pedido.creado", pedidoId: resultado.pedidoId });
     emitir({ tipo: "inventario.actualizado" });
     return c.json(resultado, 201);
@@ -93,7 +93,7 @@ export const pedidosRoutes = new Hono()
     );
   })
 
-  /** Avanza una comanda un estado: PENDIENTE → EN_PREPARACION → LISTO → ENTREGADO. */
+  /** Avanza una comanda un estado: PENDIENTE → EN_PREPARACION → LISTO. */
   .post("/comandas/:pedidoId/:area/avanzar", async (c) => {
     const { pedidoId, area } = c.req.param();
     const where = and(eq(t.comandas.pedidoId, pedidoId), eq(t.comandas.area, area as Area));

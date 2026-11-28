@@ -30,6 +30,7 @@ export const InsumoSchema = z.object({
   /** Bs por unidad base (g, ml o unid). */
   costoUnitario: z.number().nonnegative(),
   stockMinimo: z.number().nonnegative(),
+  esEnvase: z.boolean().optional(),
 });
 
 export const LineaRecetaSchema = z.object({

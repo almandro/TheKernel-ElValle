@@ -2,7 +2,7 @@
 
 Sistema de gestión para restaurantes locales de Cochabamba: toma de pedidos, comandas para Cocina y Barra, descuento automático de inventario por receta, recálculo de costos y márgenes ante cambios de precio, y recomendaciones de compra con IA. Funciona sin internet. Hackathon Cochabamba 2026.
 
-> **Estado:** esqueleto funcional. Las reglas deterministas, la API y la PWA arrancan. Las pantallas completas y el módulo de IA están pendientes.
+> **Estado:** MVP funcional para el flujo del reto; la IA requiere una clave configurada y conexión.
 
 ## Problema
 
@@ -67,7 +67,7 @@ Reproducen el caso de la demo: alza de la carne a 56 Bs/kg; pedidos PED-101, 102
 
 1. `pnpm seed`: deja la base en el estado inicial del reto.
 2. Admin: actualizar el precio de INS-01 a 0.056 Bs/g (`POST /api/insumos/INS-01/precio`).
-3. Mesero: registrar PED-101, PED-102 (para llevar) y PED-103.
+3. Mesero: registrar los tres pedidos del caso práctico en el mismo orden (el sistema genera sus propios identificadores).
 4. Cocina y Barra: ver las comandas separadas y avanzarlas.
 5. Admin: alertas de carne y naranja, caída de márgenes, recomendación de compra (regla tradicional vs. IA).
 
@@ -83,7 +83,7 @@ Reproducen el caso de la demo: alza de la carne a 56 Bs/kg; pedidos PED-101, 102
 | GET | `/api/comandas?area=COCINA` | Comandas activas |
 | POST | `/api/comandas/:pedidoId/:area/avanzar` | Siguiente estado |
 | POST | `/api/insumos/:id/precio` | Cambia el precio y devuelve el impacto en costos y márgenes |
-| POST | `/api/ai/compras` | Regla tradicional + IA (IA en stub) |
+| GET | `/api/ai/compras` | Regla tradicional y sugerencias de IA cuando está disponible |
 | GET | `/api/eventos` | Server-Sent Events |
 
 ## Datos
@@ -93,3 +93,11 @@ Datos **sintéticos** del *Paquete de Datos de Referencia* oficial de la hackath
 ## Uso de IA
 
 Ver [docs/declaracion-uso-ia.md](docs/declaracion-uso-ia.md).
+
+## Estado del MVP y respaldo
+
+La PWA permite registrar pedidos, gestionar comandas y consultar costos, inventario y recomendaciones. La API local debe estar disponible para registrar cambios; sin ella se consulta el catálogo guardado y los costos locales. La primera carga de la aplicación requiere haber servido sus archivos al dispositivo; el service worker permite cargas posteriores sin red. No existe cola de pedidos offline.
+
+Configura `ANTHROPIC_API_KEY` en `apps/api/.env` para activar compras con IA. Opcionalmente `ANTHROPIC_MODEL` selecciona el modelo. Sin clave o ante error se presenta la regla tradicional. La IA usa información sintética y una muestra histórica pequeña; el administrador decide y no se ejecuta ninguna compra automáticamente. Ver [AI_DECLARATION.md](AI_DECLARATION.md).
+
+Antes de la presentación: ejecutar la semilla y el caso práctico, grabar una demostración corta, guardar capturas de pedidos, comandas, alertas, márgenes y compras, y conservar una copia local del proyecto y dependencias. `pnpm seed` reinicia los datos de la base configurada: usar únicamente una base de demostración.
