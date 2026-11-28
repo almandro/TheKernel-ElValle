@@ -2,8 +2,7 @@ import { Link } from "react-router-dom";
 
 const perfiles = [
   { ruta: "/mesero", titulo: "Mesero / Caja", detalle: "Registrar pedidos en mesa o para llevar.", icono: "✺" },
-  { ruta: "/cocina", titulo: "Cocina", detalle: "Consultar platos y actualizar comandas.", icono: "♨" },
-  { ruta: "/barra", titulo: "Barra", detalle: "Consultar bebidas y actualizar comandas.", icono: "◒" },
+  { ruta: "/kds", titulo: "Cocina / Barra", detalle: "Coordinar platos calientes y bebidas.", icono: "♨" },
   { ruta: "/admin", titulo: "Administrador", detalle: "Revisar inventario, costos y compras.", icono: "✳" },
 ];
 

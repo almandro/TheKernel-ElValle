@@ -92,6 +92,7 @@ export const pedidosRoutes = new Hono()
         fechaHora: pedidos.get(f.pedidoId)?.fechaHora,
         modalidad: pedidos.get(f.pedidoId)?.modalidad,
         mesa: pedidos.get(f.pedidoId)?.mesa ?? null,
+        total: pedidos.get(f.pedidoId)?.total ?? 0,
         items: items.filter((i) => i.pedidoId === f.pedidoId && productos.get(i.productoId)?.area === f.area),
       })),
     );

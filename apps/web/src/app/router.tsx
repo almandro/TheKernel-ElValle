@@ -10,10 +10,11 @@ export const router = createBrowserRouter([
     element: <Layout />,
     children: [
       { path: "/", element: <SelectorPerfil /> },
-      { path: "/mesero", element: <MeseroPage /> },
+      { path: "/mesero/:vista?", element: <MeseroPage /> },
+      { path: "/kds", element: <ComandasPage area="TODAS" /> },
       { path: "/cocina", element: <ComandasPage area="COCINA" /> },
       { path: "/barra", element: <ComandasPage area="BARRA" /> },
-      { path: "/admin", element: <AdminPage /> },
+      { path: "/admin/:seccion?", element: <AdminPage /> },
     ],
   },
 ]);

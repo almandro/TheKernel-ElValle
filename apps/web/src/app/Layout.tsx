@@ -15,8 +15,7 @@ export function Layout() {
         </NavLink>
         <nav aria-label="Perfiles de trabajo">
           <NavLink to="/mesero">Mesero / Caja</NavLink>
-          <NavLink to="/cocina">Cocina</NavLink>
-          <NavLink to="/barra">Barra</NavLink>
+          <NavLink to="/kds">Cocina / Barra</NavLink>
           <NavLink to="/admin">Administrador</NavLink>
         </nav>
         <span className={`conexion ${conexion}`} role="status">

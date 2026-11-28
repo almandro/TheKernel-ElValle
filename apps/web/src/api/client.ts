@@ -1,4 +1,4 @@
-import type { Insumo, LineaReceta, Producto, Proveedor, RecomendacionCompra } from "@el-valle/core";
+import type { Area, Insumo, LineaReceta, Merma, PrecioHistorico, Producto, Proveedor, RecomendacionCompra } from "@el-valle/core";
 const BASE = "/api";
 async function pedir<T>(ruta: string, init?: RequestInit): Promise<T> {
   let res: Response;
@@ -13,11 +13,12 @@ async function pedir<T>(ruta: string, init?: RequestInit): Promise<T> {
 const post = <T,>(ruta: string, body: unknown) => pedir<T>(ruta, { method: "POST", body: JSON.stringify(body) });
 export interface Comanda {
   pedidoId: string;
-  area: string;
+  area: Area;
   estado: "PENDIENTE" | "EN_PREPARACION" | "LISTO";
   fechaHora: string;
   modalidad: "MESA" | "PARA_LLEVAR";
   mesa: number | null;
+  total: number;
   items: { productoId: string; cantidad: number }[];
 }
 export const api = {
@@ -26,10 +27,12 @@ export const api = {
   proveedores: () => pedir<Proveedor[]>("/proveedores"),
   inventario: () => pedir<{stock:Record<string,number>;alertas:{insumoId:string;nombre:string;stock:number;stockMinimo:number}[]}>("/inventario"),
   pedido: (body: unknown) => post<{pedidoId:string;total:number}>("/pedidos", body),
-  comandas: (area:string) => pedir<Comanda[]>(`/comandas?area=${area}`),
+  comandas: (area?:Area) => pedir<Comanda[]>(area ? `/comandas?area=${area}` : "/comandas"),
   avanzar: (id:string, area:string) => post(`/comandas/${id}/${area}/avanzar`, {}),
-  precio: (id:string, precioUnitario:number) => post<{impacto:{productoId:string;costoAntes:number;costoDespues:number;margenAntes:number;margenDespues:number}[]}>(`/insumos/${id}/precio`, {precioUnitario}),
+  precio: (id:string, precioUnitario:number, detalle?:{fecha?:string;observacion?:string}) => post<{impacto:{productoId:string;costoAntes:number;costoDespues:number;margenAntes:number;margenDespues:number}[]}>(`/insumos/${id}/precio`, {precioUnitario,...detalle}),
   merma: (body:unknown) => post("/mermas",body),
+  mermas: () => pedir<Merma[]>("/mermas"),
+  preciosHistoricos: () => pedir<PrecioHistorico[]>("/precios"),
   ventas: () => pedir<{
     pedidos: { id: string; total: number; fechaHora: string; modalidad: "MESA" | "PARA_LLEVAR"; mesa: number | null }[];
     items: { pedidoId: string; productoId: string; cantidad: number; costoUnitario: number | null }[];
