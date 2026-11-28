@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"status-danger-bg":"#FEE2E2","secondary-fixed":"#ffddb8","tertiary":"#463ccd","primary-container":"#c2410c","surface":"#fff8f5","status-success-border":"#15803D","surface-container-high":"#eee7e3","surface-container":"#f4ece8","surface-container-lowest":"#ffffff","secondary-container":"#fea619","secondary-fixed-dim":"#ffb95f","surface-canvas":"#FAF9F6","on-primary-fixed-variant":"#832600","surface-container-low":"#faf2ee","status-danger-border":"#DC2626","outline-variant":"#e1bfb5","on-tertiary-container":"#f2eeff","status-warning-bg":"#FEF3C7","on-secondary":"#ffffff","status-danger-text":"#DC2626","on-tertiary-fixed-variant":"#372abf","inverse-on-surface":"#f7efeb","error":"#ba1a1a","surface-tint":"#ac3400","on-secondary-container":"#684000","on-error":"#ffffff","surface-variant":"#e9e1dd","on-background":"#1e1b19","tag-dinein-bg":"#DBEAFE","on-secondary-fixed-variant":"#653e00","text-primary":"#1C1917","tertiary-fixed":"#e3dfff","tertiary-container":"#6058e7","secondary":"#855300","surface-bright":"#fff8f5","tag-takeaway-bg":"#FFEDD5","surface-dim":"#e0d8d5","status-warning-border":"#B45309","surface-card":"#FFFFFF","on-error-container":"#93000a","status-success-text":"#15803D","on-primary-container":"#ffece7","outline":"#8d7168","tertiary-fixed-dim":"#c3c0ff","on-tertiary":"#ffffff","on-primary-fixed":"#390c00","ai-surface":"#EEF2FF","text-secondary":"#57534E","inverse-surface":"#33302d","background":"#fff8f5","inverse-primary":"#ffb59d","border-dark":"#1C1917","tag-dinein-text":"#1E3A8A","status-warning-text":"#B45309","primary-fixed-dim":"#ffb59d","on-tertiary-fixed":"#100069","tag-takeaway-text":"#7C2D12","primary":"#9b2f00","on-surface":"#1e1b19","on-surface-variant":"#59413a","primary-fixed":"#ffdbd0","error-container":"#ffdad6","on-secondary-fixed":"#2a1700","on-primary":"#ffffff","status-success-bg":"#DCFCE7","surface-container-highest":"#e9e1dd"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-sm":"0.5rem","space-xs":"0.25rem","gutter":"1rem","margin-lg":"2rem","margin-md":"1.5rem","space-lg":"1.5rem","margin":"1rem","space-md":"1rem","space-xl":"2rem","gutter-lg":"1.5rem"},"fontFamily":{"headline-xl":["Plus Jakarta Sans"],"body-sm":["Inter"],"body-lg":["Inter"],"metric-num":["Inter"],"headline-md":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"body-md":["Inter"],"label-md":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"]},"fontSize":{"headline-xl":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"800"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"metric-num":["20px",{"lineHeight":"24px","fontWeight":"700"}],"headline-md":["22px",{"lineHeight":"28px","fontWeight":"700"}],"headline-lg":["28px",{"lineHeight":"36px","letterSpacing":"-0.015em","fontWeight":"800"}],"headline-sm":["18px",{"lineHeight":"24px","fontWeight":"700"}],"label-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"label-md":["14px",{"lineHeight":"18px","fontWeight":"700"}],"label-lg":["16px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"700"}]}}}};</script></head><body class="bg-surface-canvas font-body-md text-text-primary min-h-screen"><header class="fixed top-0 left-0 right-0 h-16 z-50 bg-surface-card border-b-2 border-border-dark flex items-center justify-between px-4 select-none"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 bg-primary border-2 border-border-dark rounded-xl flex items-center justify-center shadow-[2px_2px_0px_#1C1917]"><span class="material-symbols-outlined text-on-primary text-[22px]">skillet</span></div><div class="flex flex-col"><div class="flex items-center gap-space-xs"><span class="font-headline-sm text-headline-sm uppercase text-text-primary tracking-tight">El Valle</span><span class="bg-secondary-fixed border border-border-dark text-on-secondary-fixed font-label-sm text-[10px] px-1.5 py-0.5 rounded-lg uppercase tracking-wide">CBBA 2026</span></div><span class="font-label-sm text-[10px] text-text-secondary leading-none uppercase">Hackathon Edition • Silpanchería</span></div></div><nav class="flex items-center gap-space-xs bg-surface-container-high p-1 rounded-xl border-2 border-border-dark" data-active-classes="bg-primary-container text-on-primary font-headline-sm border-2 border-border-dark shadow-[2px_2px_0px_#1C1917]"><a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-text-secondary hover:text-text-primary transition-all" data-path="mesero-caja" href="#">Mesero / Caja</a><a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-text-secondary hover:text-text-primary transition-all" data-path="cocina-barra" href="#">Cocina / Barra</a><a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-text-secondary hover:text-text-primary transition-all" data-path="administrador" href="#">Administrador</a></nav></div><div class="flex items-center gap-space-md"><div class="hidden md:flex items-center gap-space-xs px-space-sm py-1 bg-surface-container-lowest border-2 border-border-dark rounded-xl shadow-[2px_2px_0px_#1C1917]"><span class="material-symbols-outlined text-primary text-[18px]">local_fire_department</span><span class="font-label-sm text-label-sm uppercase text-text-secondary">Hora Pico:</span><span class="font-metric-num text-metric-num text-primary">13:42</span></div><div class="flex items-center gap-space-xs bg-surface-container-lowest border-2 border-border-dark rounded-xl px-2.5 py-1 shadow-[2px_2px_0px_#1C1917]"><div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-status-success-border animate-pulse"></span><span class="font-label-sm text-label-sm text-status-success-text">En línea</span></div><span class="text-border-dark font-bold text-xs">|</span><div class="flex items-center gap-1 text-tertiary font-label-sm text-label-sm"><span class="material-symbols-outlined text-[16px]">sync</span><span class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-1 rounded-DEFAULT font-bold text-[11px]">3 pend.</span></div></div><div class="flex items-center pl-space-xs border-l-2 border-border-dark"><div class="w-9 h-9 rounded-full bg-primary border-2 border-border-dark flex items-center justify-center shadow-[2px_2px_0px_#1C1917] cursor-pointer active:translate-x-0.5 active:translate-y-0.5"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><aside class="fixed left-0 top-16 bottom-0 w-64 bg-surface-card border-r-2 border-border-dark z-40 flex flex-col justify-between p-space-md"><div class="flex flex-col gap-space-md"><div class="px-2 py-1 bg-surface-container-low border border-border-dark rounded-lg flex items-center justify-between"><span class="font-label-sm text-label-sm uppercase text-text-secondary">Estación Actual</span><span class="font-label-sm text-label-sm font-bold text-primary">KDS Principal</span></div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary shadow-[3px_3px_0px_#1C1917]"><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl border-2 border-border-dark font-label-md text-label-md text-text-secondary hover:bg-surface-container-high hover:text-text-primary transition-all" data-path="cocina-barra" href="#"><span class="material-symbols-outlined text-[20px]">skillet</span>Cocina / KDS</a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl border-2 border-border-dark font-label-md text-label-md text-text-secondary hover:bg-surface-container-high hover:text-text-primary transition-all" data-path="barra-bebidas" href="#"><span class="material-symbols-outlined text-[20px]">local_bar</span>Barra &amp; Bebidas</a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl border-2 border-border-dark font-label-md text-label-md text-text-secondary hover:bg-surface-container-high hover:text-text-primary transition-all" data-path="cola-pedidos" href="#"><span class="material-symbols-outlined text-[20px]">format_list_numbered</span>Cola de Pedidos</a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl border-2 border-border-dark font-label-md text-label-md text-text-secondary hover:bg-surface-container-high hover:text-text-primary transition-all" data-path="historial-despachos" href="#"><span class="material-symbols-outlined text-[20px]">fact_check</span>Despachados</a></nav></div><div class="flex flex-col gap-space-sm"><div class="p-space-sm bg-surface-container-low border-2 border-border-dark rounded-xl flex items-center gap-space-sm shadow-[2px_2px_0px_#1C1917]"><span class="material-symbols-outlined text-secondary text-[22px]">timer</span><div class="flex flex-col"><span class="font-label-sm text-[10px] text-text-secondary uppercase">T. Promedio Hoy</span><span class="font-metric-num text-label-lg text-text-primary">11m 40s</span></div></div><div class="p-space-sm bg-ai-surface border-2 border-border-dark rounded-xl shadow-[2px_2px_0px_#1C1917] flex items-center justify-between"><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-tertiary text-[18px]">auto_awesome</span><span class="font-label-sm text-label-sm text-tertiary">IA El Valle</span></div><span class="font-label-sm text-[10px] bg-tertiary-fixed text-on-tertiary-fixed-variant px-1 rounded-DEFAULT font-bold">Óptimo</span></div></div></aside><div class="pl-64"><main class="relative pt-16 bg-surface-canvas min-h-screen"><div class="flex flex-col w-full p-space-md lg:p-gutter-lg gap-space-lg select-none">
+<!-- SECONDARY STATION HEADER & REAL-TIME OPERATIONAL TELEMETRY -->
+<header class="flex flex-col gap-space-md bg-surface-card border-2 border-border-dark p-space-md rounded-xl shadow-[4px_4px_0px_#1C1917]">
+<div class="flex flex-wrap items-center justify-between gap-space-md pb-space-sm border-b-2 border-border-dark">
+<div class="flex flex-wrap items-center gap-space-sm">
+<div class="flex items-center gap-space-xs bg-primary-container text-on-primary px-3 py-1.5 rounded-lg border-2 border-border-dark shadow-[2px_2px_0px_#1C1917]">
+<span class="material-symbols-outlined text-[24px]">soup_kitchen</span>
+<span class="font-headline-sm text-headline-sm uppercase tracking-tight">Estación Cocina — Comandas</span>
+</div>
+<span class="bg-primary text-on-primary font-label-md text-label-md px-2.5 py-1 rounded-lg border-2 border-border-dark shadow-[2px_2px_0px_#1C1917] uppercase tracking-wide flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">restaurant_menu</span>
+          Solo Platos
+        </span>
+<span class="bg-surface-container-high text-text-secondary font-label-sm text-label-sm px-2 py-1 rounded-lg border border-border-dark flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">local_bar</span>
+          Bebidas redirigidas a Barra (MocochinAvailable)
+        </span>
+</div>
+<!-- Quick Switch to Drinks Bar -->
+<div class="flex items-center gap-space-sm">
+<a class="min-h-12 px-space-md py-2.5 bg-surface-container-low hover:bg-secondary-fixed text-text-primary border-2 border-border-dark rounded-xl shadow-[3px_3px_0px_#1C1917] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#1C1917] flex items-center gap-space-xs font-label-md text-label-md transition-all" data-path="barra-bebidas" href="#">
+<span class="material-symbols-outlined text-[20px] text-secondary">local_bar</span>
+<span>Ver Barra (Bebidas)</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Telemetry Cards Bar (High Contrast Glanceability) -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-space-sm">
+<!-- Platos Pendientes -->
+<div class="p-space-sm bg-surface-container-low border-2 border-border-dark rounded-xl flex items-center justify-between shadow-[2px_2px_0px_#1C1917]">
+<div class="flex flex-col">
+<span class="font-label-sm text-[11px] uppercase tracking-wider text-text-secondary font-bold">Platos Pendientes</span>
+<span class="font-headline-lg text-headline-lg tabular-nums text-primary">12 <span class="text-body-sm font-label-sm text-text-secondary">uds.</span></span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-primary-fixed border-2 border-border-dark flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[22px]">skillet</span>
+</div>
+</div>
+<!-- Tiempo Promedio -->
+<div class="p-space-sm bg-surface-container-low border-2 border-border-dark rounded-xl flex items-center justify-between shadow-[2px_2px_0px_#1C1917]">
+<div class="flex flex-col">
+<span class="font-label-sm text-[11px] uppercase tracking-wider text-text-secondary font-bold">T. Promedio Despacho</span>
+<span class="font-headline-lg text-headline-lg tabular-nums text-text-primary">7.8 <span class="text-body-sm font-label-sm text-text-secondary">min</span></span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container border-2 border-border-dark flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-[22px]">timer</span>
+</div>
+</div>
+<!-- Comandas Activas -->
+<div class="p-space-sm bg-surface-container-low border-2 border-border-dark rounded-xl flex items-center justify-between shadow-[2px_2px_0px_#1C1917]">
+<div class="flex flex-col">
+<span class="font-label-sm text-[11px] uppercase tracking-wider text-text-secondary font-bold">Comandas Activas</span>
+<span class="font-headline-lg text-headline-lg tabular-nums text-text-primary">4 <span class="text-body-sm font-label-sm text-text-secondary">mesas/env</span></span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed border-2 border-border-dark flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-[22px]">receipt_long</span>
+</div>
+</div>
+<!-- Alerta Stock Carne Crítico -->
+<div class="p-space-sm bg-status-danger-bg border-2 border-status-danger-border rounded-xl flex items-center justify-between shadow-[2px_2px_0px_#1C1917]">
+<div class="flex flex-col">
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-status-danger-text animate-ping"></span>
+<span class="font-label-sm text-[11px] uppercase tracking-wider text-status-danger-text font-bold">Alerta Carne</span>
+</div>
+<span class="font-headline-sm text-headline-sm tabular-nums text-status-danger-text font-bold">Stock Crítico (440g)</span>
+<span class="font-body-sm text-[10px] text-status-danger-text">~3 silpanchos restantes</span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-white border-2 border-status-danger-border flex items-center justify-center">
+<span class="material-symbols-outlined text-status-danger-text text-[22px]">warning</span>
+</div>
+</div>
+</div>
+</header>
+<!-- THREE-COLUMN KANBAN KDS BOARD -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-lg items-start">
+<!-- ==================== COLUMN 1: PENDIENTE ==================== -->
+<section class="flex flex-col gap-space-md bg-status-warning-bg/40 p-space-md rounded-xl border-2 border-border-dark shadow-[4px_4px_0px_#1C1917]">
+<!-- Column Header -->
+<div class="flex items-center justify-between bg-surface-card p-space-sm rounded-lg border-2 border-border-dark shadow-[2px_2px_0px_#1C1917]">
+<div class="flex items-center gap-space-xs">
+<span class="w-3 h-3 rounded-full bg-status-warning-border"></span>
+<h2 class="font-headline-sm text-headline-sm uppercase text-text-primary tracking-tight">Pendiente</h2>
+</div>
+<span class="bg-status-warning-bg border-2 border-status-warning-border text-status-warning-text px-2.5 py-0.5 rounded-lg font-headline-sm text-label-md tabular-nums font-bold">
+          2 comandas
+        </span>
+</div>
+<!-- KANBAN CARD #101: Mesa 3 (Silpancho Clásico x6) -->
+<article class="flex flex-col bg-surface-card border-2 border-border-dark rounded-xl shadow-[4px_4px_0px_#1C1917] overflow-hidden transition-all">
+<!-- Ticket Header Band -->
+<div class="p-space-sm bg-surface-container flex items-center justify-between border-b-2 border-border-dark">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-text-primary font-bold">#101</span>
+<span class="bg-tag-dinein-bg text-tag-dinein-text font-label-md text-label-md px-2 py-0.5 rounded-lg border border-border-dark uppercase font-bold">Mesa 3</span>
+</div>
+<!-- Elapsed timer -->
+<div class="flex items-center gap-1 bg-surface-card px-2 py-1 rounded-lg border border-border-dark">
+<span class="material-symbols-outlined text-[16px] text-status-warning-text">schedule</span>
+<span class="font-label-sm text-label-sm tabular-nums text-text-primary">13:38</span>
+<span class="text-text-secondary font-bold text-xs">•</span>
+<span class="font-label-sm text-label-sm tabular-nums font-bold text-status-danger-text">Hace 4 min</span>
+</div>
+</div>
+<!-- Ticket Body: Strictly Dished Items -->
+<div class="p-space-md flex flex-col gap-space-md">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between border-b border-surface-container-high pb-space-sm">
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-text-primary font-bold leading-tight">6 × Silpancho Clásico</span>
+<span class="font-body-md text-body-md text-text-secondary mt-0.5">Carne aplanada crocante, huevo montado, arroz y papa dorada</span>
+</div>
+</div>
+<!-- Kitchen Modifiers & Notes -->
+<div class="bg-status-warning-bg border-2 border-status-warning-border rounded-lg p-2.5 flex items-start gap-2 shadow-[1px_1px_0px_#1C1917]">
+<span class="material-symbols-outlined text-status-warning-text text-[20px] shrink-0 mt-0.5">priority_high</span>
+<div class="flex flex-col font-label-sm text-label-sm text-text-primary">
+<span class="font-bold text-status-warning-text uppercase tracking-wide">Especificaciones de cocción:</span>
+<span>• 2 huevos bien cocidos (yema dura), 4 término medio (yema blanda).</span>
+<span>• Todo con arroz graneado extra caliente.</span>
+</div>
+</div>
+</div>
+<!-- Bottom Action: Start Prep Button (Min 48px tactile Neo-Brutalist) -->
+<button class="w-full min-h-12 py-3 px-space-md bg-border-dark hover:bg-stone-800 text-surface-canvas font-headline-sm text-label-lg rounded-xl border-2 border-border-dark shadow-[3px_3px_0px_#c2410c] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#c2410c] flex items-center justify-center gap-space-sm transition-all cursor-pointer" onclick="moveCard(this, 'col-prep')" type="button">
+<span class="material-symbols-outlined text-[22px] text-secondary-container">play_arrow</span>
+<span class="tracking-wide uppercase">Iniciar Preparación ▶</span>
+</button>
+</div>
+</article>
+<!-- KANBAN CARD #104: Mesa 4 (Pique Macho x2) -->
+<article class="flex flex-col bg-surface-card border-2 border-border-dark rounded-xl shadow-[4px_4px_0px_#1C1917] overflow-hidden transition-all">
+<!-- Ticket Header Band -->
+<div class="p-space-sm bg-surface-container flex items-center justify-between border-b-2 border-border-dark">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-text-primary font-bold">#104</span>
+<span class="bg-tag-dinein-bg text-tag-dinein-text font-label-md text-label-md px-2 py-0.5 rounded-lg border border-border-dark uppercase font-bold">Mesa 4</span>
+</div>
+<!-- Elapsed timer -->
+<div class="flex items-center gap-1 bg-surface-card px-2 py-1 rounded-lg border border-border-dark">
+<span class="material-symbols-outlined text-[16px] text-text-secondary">schedule</span>
+<span class="font-label-sm text-label-sm tabular-nums text-text-primary">13:41</span>
+<span class="text-text-secondary font-bold text-xs">•</span>
+<span class="font-label-sm text-label-sm tabular-nums font-bold text-status-warning-text">Hace 1 min</span>
+</div>
+</div>
+<!-- Ticket Body -->
+<div class="p-space-md flex flex-col gap-space-md">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between border-b border-surface-container-high pb-space-sm">
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-text-primary font-bold leading-tight">2 × Pique Macho</span>
+<span class="font-body-md text-body-md text-text-secondary mt-0.5">Lomo saltado en tiras, salchichas, locoto, huevo, papa frita</span>
+</div>
+</div>
+<!-- Kitchen Modifiers & Notes -->
+<div class="bg-surface-container-low border border-border-dark rounded-lg p-2.5 flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">skillet</span>
+<div class="flex flex-col font-label-sm text-label-sm text-text-primary">
+<span class="font-bold text-primary uppercase tracking-wide">Punto del salteado:</span>
+<span>• Salteado bien jugoso, término medio para el lomo.</span>
+<span>• Locoto picado bien visible en la superficie.</span>
+</div>
+</div>
+</div>
+<!-- Bottom Action: Start Prep Button -->
+<button class="w-full min-h-12 py-3 px-space-md bg-border-dark hover:bg-stone-800 text-surface-canvas font-headline-sm text-label-lg rounded-xl border-2 border-border-dark shadow-[3px_3px_0px_#c2410c] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#c2410c] flex items-center justify-center gap-space-sm transition-all cursor-pointer" onclick="moveCard(this, 'col-prep')" type="button">
+<span class="material-symbols-outlined text-[22px] text-secondary-container">play_arrow</span>
+<span class="tracking-wide uppercase">Iniciar Preparación ▶</span>
+</button>
+</div>
+</article>
+</section>
+<!-- ==================== COLUMN 2: EN PREPARACIÓN ==================== -->
+<section class="flex flex-col gap-space-md bg-tag-takeaway-bg/40 p-space-md rounded-xl border-2 border-border-dark shadow-[4px_4px_0px_#1C1917]" id="col-prep">
+<!-- Column Header -->
+<div class="flex items-center justify-between bg-surface-card p-space-sm rounded-lg border-2 border-border-dark shadow-[2px_2px_0px_#1C1917]">
+<div class="flex items-center gap-space-xs">
+<span class="w-3 h-3 rounded-full bg-primary-container animate-pulse"></span>
+<h2 class="font-headline-sm text-headline-sm uppercase text-text-primary tracking-tight">En Preparación</h2>
+</div>
+<span class="bg-tag-takeaway-bg border-2 border-tag-takeaway-text text-tag-takeaway-text px-2.5 py-0.5 rounded-lg font-headline-sm text-label-md tabular-nums font-bold">
+          2 comandas
+        </span>
+</div>
+<!-- KANBAN CARD #102: Para Llevar (Trancapecho x4) -->
+<article class="flex flex-col bg-surface-card border-2 border-border-dark rounded-xl shadow-[4px_4px_0px_#1C1917] overflow-hidden transition-all ring-2 ring-primary">
+<!-- Ticket Header Band -->
+<div class="p-space-sm bg-tag-takeaway-bg flex items-center justify-between border-b-2 border-border-dark">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-text-primary font-bold">#102</span>
+<span class="bg-primary text-on-primary font-label-md text-label-md px-2 py-0.5 rounded-lg border border-border-dark uppercase font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">takeout_dining</span>
+              Para Llevar
+            </span>
+</div>
+<!-- Elapsed timer -->
+<div class="flex items-center gap-1 bg-surface-card px-2 py-1 rounded-lg border border-border-dark">
+<span class="material-symbols-outlined text-[16px] text-primary">local_fire_department</span>
+<span class="font-label-sm text-label-sm tabular-nums text-text-primary">13:34</span>
+<span class="text-text-secondary font-bold text-xs">•</span>
+<span class="font-label-sm text-label-sm tabular-nums font-bold text-primary">8 min en sartén</span>
+</div>
+</div>
+<!-- Ticket Body -->
+<div class="p-space-md flex flex-col gap-space-md">
+<!-- Takeaway Packaging Notice Badge -->
+<div class="bg-surface-container-high border-2 border-border-dark px-2.5 py-1 rounded-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">inventory_2</span>
+<span class="font-label-sm text-label-sm uppercase font-bold text-text-primary">Empaque Desechable Térmico Requerido</span>
+</div>
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between border-b border-surface-container-high pb-space-sm">
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-text-primary font-bold leading-tight">4 × Trancapecho</span>
+<span class="font-body-md text-body-md text-text-secondary mt-0.5">Pan crocante tostado, silpancho empanizado con arroz, huevo y sarsa</span>
+</div>
+</div>
+<!-- Modifiers -->
+<div class="bg-status-warning-bg border-2 border-status-warning-border rounded-lg p-2.5 flex items-start gap-2 shadow-[1px_1px_0px_#1C1917]">
+<span class="material-symbols-outlined text-status-warning-text text-[20px] shrink-0 mt-0.5">info</span>
+<div class="flex flex-col font-label-sm text-label-sm text-text-primary">
+<span class="font-bold text-status-warning-text uppercase tracking-wide">Notas del Cliente:</span>
+<span>• Pan bien crocante recién calentado al vapor/plancha.</span>
+<span>• Sarsa criolla empacada aparte en potes plásticos para no humedecer.</span>
+</div>
+</div>
+</div>
+<!-- Bottom Action: Mark as Ready -->
+<button class="w-full min-h-12 py-3 px-space-md bg-primary-container hover:bg-primary text-on-primary font-headline-sm text-label-lg rounded-xl border-2 border-border-dark shadow-[3px_3px_0px_#1C1917] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#1C1917] flex items-center justify-center gap-space-sm transition-all cursor-pointer" onclick="moveCard(this, 'col-ready')" type="button">
+<span class="material-symbols-outlined text-[24px]">task_alt</span>
+<span class="tracking-wide uppercase">Marcar como Listo ✔</span>
+</button>
+</div>
+</article>
+<!-- KANBAN CARD #103: Mesa 1 (Silpancho Clásico x2) -->
+<article class="flex flex-col bg-surface-card border-2 border-border-dark rounded-xl shadow-[4px_4px_0px_#1C1917] overflow-hidden transition-all">
+<!-- Ticket Header Band -->
+<div class="p-space-sm bg-surface-container flex items-center justify-between border-b-2 border-border-dark">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-text-primary font-bold">#103</span>
+<span class="bg-tag-dinein-bg text-tag-dinein-text font-label-md text-label-md px-2 py-0.5 rounded-lg border border-border-dark uppercase font-bold">Mesa 1</span>
+</div>
+<!-- Elapsed timer -->
+<div class="flex items-center gap-1 bg-surface-card px-2 py-1 rounded-lg border border-border-dark">
+<span class="material-symbols-outlined text-[16px] text-status-warning-text">schedule</span>
+<span class="font-label-sm text-label-sm tabular-nums text-text-primary">13:36</span>
+<span class="text-text-secondary font-bold text-xs">•</span>
+<span class="font-label-sm text-label-sm tabular-nums font-bold text-status-warning-text">6 min en fuego</span>
+</div>
+</div>
+<!-- Ticket Body -->
+<div class="p-space-md flex flex-col gap-space-md">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between border-b border-surface-container-high pb-space-sm">
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-text-primary font-bold leading-tight">2 × Silpancho Clásico</span>
+<span class="font-body-md text-body-md text-text-secondary mt-0.5">Carne aplanada extra fina estilo tradicional de Cochabamba</span>
+</div>
+</div>
+<!-- Modifiers -->
+<div class="bg-surface-container-low border border-border-dark rounded-lg p-2.5 flex items-start gap-2">
+<span class="material-symbols-outlined text-text-secondary text-[20px] shrink-0 mt-0.5">check_circle</span>
+<div class="flex flex-col font-label-sm text-label-sm text-text-primary">
+<span class="font-bold text-text-secondary uppercase tracking-wide">Comanda estándar:</span>
+<span>• Huevo a término estándar, sarsa recién picada (tomate + cebolla + locoto).</span>
+</div>
+</div>
+</div>
+<!-- Bottom Action: Mark as Ready -->
+<button class="w-full min-h-12 py-3 px-space-md bg-primary-container hover:bg-primary text-on-primary font-headline-sm text-label-lg rounded-xl border-2 border-border-dark shadow-[3px_3px_0px_#1C1917] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#1C1917] flex items-center justify-center gap-space-sm transition-all cursor-pointer" onclick="moveCard(this, 'col-ready')" type="button">
+<span class="material-symbols-outlined text-[24px]">task_alt</span>
+<span class="tracking-wide uppercase">Marcar como Listo ✔</span>
+</button>
+</div>
+</article>
+</section>
+<!-- ==================== COLUMN 3: LISTO (DESPACHADO / RECOGER) ==================== -->
+<section class="flex flex-col gap-space-md bg-status-success-bg/40 p-space-md rounded-xl border-2 border-border-dark shadow-[4px_4px_0px_#1C1917]" id="col-ready">
+<!-- Column Header -->
+<div class="flex items-center justify-between bg-surface-card p-space-sm rounded-lg border-2 border-border-dark shadow-[2px_2px_0px_#1C1917]">
+<div class="flex items-center gap-space-xs">
+<span class="w-3 h-3 rounded-full bg-status-success-border"></span>
+<h2 class="font-headline-sm text-headline-sm uppercase text-text-primary tracking-tight">Listo</h2>
+</div>
+<span class="bg-status-success-bg border-2 border-status-success-border text-status-success-text px-2.5 py-0.5 rounded-lg font-headline-sm text-label-md tabular-nums font-bold">
+          1 comanda
+        </span>
+</div>
+<!-- KANBAN CARD #99: Mesa 5 (Pique Macho x1, Silpancho x1) -->
+<article class="flex flex-col bg-surface-card border-2 border-status-success-border rounded-xl shadow-[4px_4px_0px_#1C1917] overflow-hidden opacity-95 transition-all">
+<!-- Ticket Header Band -->
+<div class="p-space-sm bg-status-success-bg flex items-center justify-between border-b-2 border-status-success-border">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-text-primary font-bold">#99</span>
+<span class="bg-status-success-text text-white font-label-md text-label-md px-2 py-0.5 rounded-lg border border-border-dark uppercase font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check</span>
+              Mesa 5
+            </span>
+</div>
+<!-- Completion state -->
+<div class="flex items-center gap-1 bg-surface-card px-2 py-1 rounded-lg border border-status-success-border">
+<span class="material-symbols-outlined text-[16px] text-status-success-text">notifications_active</span>
+<span class="font-label-sm text-label-sm tabular-nums font-bold text-status-success-text">Listo p/ entregar</span>
+</div>
+</div>
+<!-- Ticket Body -->
+<div class="p-space-md flex flex-col gap-space-md">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between border-b border-surface-container-high pb-space-xs">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-text-primary font-bold">1 × Pique Macho</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Emplatado caliente con sarsa fresca</span>
+</div>
+<span class="material-symbols-outlined text-status-success-text">check_circle</span>
+</div>
+<div class="flex items-start justify-between border-b border-surface-container-high pb-space-xs">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-text-primary font-bold">1 × Silpancho Clásico</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Con doble huevo frito montado</span>
+</div>
+<span class="material-symbols-outlined text-status-success-text">check_circle</span>
+</div>
+</div>
+<div class="p-2.5 bg-status-success-bg border border-status-success-border rounded-lg flex items-center justify-between text-status-success-text font-label-sm text-label-sm font-bold">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">room_service</span>
+<span>Campana enviada al mozo asignado</span>
+</div>
+<span class="tabular-nums">0:45 min</span>
+</div>
+<!-- Final Delivery Trigger -->
+<button class="w-full min-h-12 py-3 px-space-md bg-status-success-text hover:bg-green-800 text-white font-headline-sm text-label-lg rounded-xl border-2 border-border-dark shadow-[3px_3px_0px_#1C1917] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#1C1917] flex items-center justify-center gap-space-sm transition-all cursor-pointer" onclick="archiveCard(this)" type="button">
+<span class="material-symbols-outlined text-[22px]">done_all</span>
+<span class="tracking-wide uppercase">Entregado a Mesero / Caja</span>
+</button>
+</div>
+</article>
+<!-- Placeholder Empty State for Done column if all delivered -->
+<div class="hidden p-space-lg border-2 border-dashed border-border-dark/40 rounded-xl text-center flex flex-col items-center justify-center gap-space-xs text-text-secondary" id="ready-empty-hint">
+<span class="material-symbols-outlined text-[32px] text-text-secondary/60">soup_kitchen</span>
+<span class="font-label-md text-label-md">Sin comandas esperando retiro</span>
+</div>
+</section>
+</div>
+</div>
+<script>
+  function moveCard(button, targetColumnId) {
+    const card = button.closest('article');
+    const targetCol = document.getElementById(targetColumnId);
+    if (!card || !targetCol) return;
+
+    if (targetColumnId === 'col-prep') {
+      button.className = "w-full min-h-12 py-3 px-space-md bg-primary-container hover:bg-primary text-on-primary font-headline-sm text-label-lg rounded-xl border-2 border-border-dark shadow-[3px_3px_0px_#1C1917] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#1C1917] flex items-center justify-center gap-space-sm transition-all cursor-pointer";
+      button.innerHTML = `<span class="material-symbols-outlined text-[24px]">task_alt</span><span class="tracking-wide uppercase">Marcar como Listo ✔</span>`;
+      button.setAttribute('onclick', "moveCard(this, 'col-ready')");
+      targetCol.appendChild(card);
+    } else if (targetColumnId === 'col-ready') {
+      button.className = "w-full min-h-12 py-3 px-space-md bg-status-success-text hover:bg-green-800 text-white font-headline-sm text-label-lg rounded-xl border-2 border-border-dark shadow-[3px_3px_0px_#1C1917] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#1C1917] flex items-center justify-center gap-space-sm transition-all cursor-pointer";
+      button.innerHTML = `<span class="material-symbols-outlined text-[22px]">done_all</span><span class="tracking-wide uppercase">Entregado a Mesero / Caja</span>`;
+      button.setAttribute('onclick', "archiveCard(this)");
+      targetCol.appendChild(card);
+    }
+  }
+
+  function archiveCard(button) {
+    const card = button.closest('article');
+    if (!card) return;
+    card.classList.add('scale-95', 'opacity-0');
+    setTimeout(() => {
+      card.remove();
+    }, 200);
+  }
+</script></main></div></body></html>
