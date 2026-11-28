@@ -11,6 +11,7 @@ export const adminRoutes = new Hono()
   .get("/ventas", async c => c.json({ pedidos: await db.select().from(t.pedidos), items: await db.select().from(t.pedidoItems) }))
   .get("/mermas", async c => c.json(await db.select().from(t.mermas)))
   .get("/proveedores", async c => c.json(await db.select().from(t.proveedores)))
+  .get("/precios", async c => c.json(await db.select().from(t.preciosHistoricos)))
   .post("/mermas", zValidator("json", z.object({ insumoId: z.string().min(1), cantidad: z.number().positive(), motivo: z.string().trim().min(1) })), async c => {
     const entrada = c.req.valid("json");
     const resultado = await db.transaction(async tx => {
